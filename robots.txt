@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://srdjankotarlic.github.io/sitemap.xml
+Sitemap: https://srdjankotarlic.github.io/protimer/sitemap.xml
+Sitemap: https://srdjankotarlic.github.io/pptbridge-sk-obs/sitemap.xml
+Sitemap: https://srdjankotarlic.github.io/stagedeck/sitemap.xml
+Sitemap: https://srdjankotarlic.github.io/showslate/sitemap.xml

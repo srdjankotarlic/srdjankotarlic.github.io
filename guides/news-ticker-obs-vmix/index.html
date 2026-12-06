@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Add a Scrolling News Ticker &amp; Lower Thirds to OBS and vMix</title>
+<meta name="description" content="Step-by-step: make a looping news ticker or transparent lower third, export it with alpha (WebM/MOV) and add it to OBS as a Media Source or to vMix as an input. Free and paid options.">
+<link rel="canonical" href="https://srdjankotarlic.github.io/guides/news-ticker-obs-vmix/">
+<meta property="og:type" content="article"><meta property="og:url" content="https://srdjankotarlic.github.io/guides/news-ticker-obs-vmix/">
+<meta property="og:title" content="How to Add a Scrolling News Ticker &amp; Lower Thirds to OBS and vMix"><meta property="og:description" content="Step-by-step: make a looping news ticker or transparent lower third, export it with alpha (WebM/MOV) and add it to OBS as a Media Source or to vMix as an input. Free and paid options.">
+<meta property="og:image" content="https://srdjankotarlic.github.io/pptbridge-sk-obs/assets/og-image.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@SKotarlic">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"HowTo","name":"Add a scrolling news ticker to OBS or vMix","totalTime":"PT10M","tool":[{"@type":"HowToTool","name":"OBS Studio or vMix"},{"@type":"HowToTool","name":"Kyron Studio (optional)"}],
+"step":[{"@type":"HowToStep","name":"Write the ticker text","text":"Prepare short headlines separated by a divider such as a bullet."},
+{"@type":"HowToStep","name":"Render the ticker as video with alpha","text":"In Kyron Studio pick a design, paste your text, choose the resolution and export WebM or MOV with transparency."},
+{"@type":"HowToStep","name":"Add it to OBS","text":"Add a Media Source, select the file, enable Loop and place it at the bottom of the scene."},
+{"@type":"HowToStep","name":"Add it to vMix","text":"Add Input, choose Video, select the MOV with alpha, enable Loop and put it on an overlay channel."}]},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Can OBS scroll text without extra software?","acceptedAnswer":{"@type":"Answer","text":"Yes. Add a Text source and apply the built-in Scroll filter with a horizontal speed. It works for plain text; a rendered video is easier when you want a branded bar, logos and a consistent look across OBS and vMix."}},
+{"@type":"Question","name":"Which file format keeps transparency?","acceptedAnswer":{"@type":"Answer","text":"WebM (VP9 with alpha) works well in OBS. MOV with alpha is the safer choice for vMix and video editors. MP4 has no transparency, so use it only for full-frame graphics."}},
+{"@type":"Question","name":"Does a pre-rendered ticker need internet?","acceptedAnswer":{"@type":"Answer","text":"No. The ticker is a local video file, so it keeps running if the venue network drops, unlike browser-based graphics."}}]}]}
+</script>
+</head><body>
+<header><nav><a href="/">Home</a><a href="/guides/news-ticker-obs-vmix/">Ticker guide</a><a href="/guides/stream-deck-icons-live-production/">Stream Deck icons</a><a href="https://github.com/srdjankotarlic">GitHub</a></nav></header>
+<main>
+<h1>How to add a scrolling news ticker and lower thirds to OBS and vMix</h1>
+<p class="lead">A news-style ticker at the bottom of the screen and a clean name strap for each speaker make a stream or event look produced. Here are three ways to do it, from free to a few dollars, and the exact steps for OBS Studio and vMix.</p>
+
+<h2>Option 1: free — OBS Text source with the Scroll filter</h2>
+<ol>
+<li>In OBS, add a <b>Text (GDI+ / FreeType 2)</b> source and type your headlines on one line.</li>
+<li>Right-click the source → <b>Filters</b> → add <b>Scroll</b> and set a horizontal speed (around 80–150 works for 1080p).</li>
+<li>Put a <b>Color Source</b> bar behind it for contrast.</li>
+</ol>
+<p>Good for quick, plain-text tickers. Limits: styling is basic, it only exists inside OBS, and every operator has to rebuild it by hand.</p>
+
+<h2>Option 2: browser-based graphics</h2>
+<p>HTML graphics tools and templates run as a Browser Source in OBS or a Web Browser input in vMix. They are flexible and can update live, but they need a browser engine running during the show and often an internet connection or a local server.</p>
+
+<h2>Option 3: render the ticker as a video with transparency</h2>
+<p>For a branded, repeatable look that works the same in OBS, vMix and an editor, render the ticker or lower third into a looping video with an alpha channel. This is what I built <a href="https://srdjankotarlic.github.io/protimer/kyron-studio/">Kyron Studio</a> for ($4 once, Windows and Apple Silicon Mac, works offline):</p>
+<ol>
+<li>Open Kyron Studio and pick one of the 15 editable designs (Live, News, Breaking, Sports, Glass, Neon and more).</li>
+<li>Paste your headlines, add your logo, set colours and speed.</li>
+<li>Choose the resolution (720p up to 4K) and export <b>WebM</b> or <b>MOV with alpha</b> — or MP4 if you don't need transparency.</li>
+</ol>
+
+<h3>Add the ticker to OBS Studio</h3>
+<ol>
+<li>In your scene, click <b>+</b> → <b>Media Source</b>.</li>
+<li>Select the exported WebM or MOV file and tick <b>Loop</b>.</li>
+<li>Untick “Restart playback when source becomes active” if you want the ticker to continue across scene switches.</li>
+<li>Drag the source to the bottom of the canvas and lock it.</li>
+</ol>
+
+<h3>Add the ticker to vMix</h3>
+<ol>
+<li>Click <b>Add Input</b> → <b>Video</b> and choose the MOV with alpha.</li>
+<li>Open the input settings and enable <b>Loop</b>.</li>
+<li>Put it on an overlay channel (1–4) so it sits above your cameras.</li>
+</ol>
+
+<h2>Tips that make tickers readable</h2>
+<ul>
+<li>Keep each headline under about 60 characters and separate them with “•” or “|”.</li>
+<li>Slow is better: viewers should read one headline in two to three seconds.</li>
+<li>Leave the bottom 5% of the frame free for TV safe areas and platform UI.</li>
+<li>Use the same design for the lower thirds, so names and ticker feel like one package.</li>
+</ul>
+
+<h2>FAQ</h2>
+<p><b>Can OBS scroll text without extra software?</b> Yes, with the built-in Scroll filter on a Text source (Option 1).</p>
+<p><b>Which format keeps transparency?</b> WebM with alpha for OBS, MOV with alpha for vMix and editors. MP4 has no transparency.</p>
+<p><b>Does it need internet?</b> No — a rendered ticker is a local file and keeps running if the network drops.</p>
+
+<p><a class="btn p" href="https://srdjankotarlic.github.io/protimer/kyron-studio/">Get Kyron Studio · $4 once</a><a class="btn" href="https://srdjankotarlic.itch.io/kyron-studio">Kyron Studio on itch.io</a></p>
+</main>
+<footer>Written by Srdjan Kotarlic, the developer of the tools mentioned here — so treat my recommendations accordingly. Not affiliated with OBS Project, vMix, Elgato, Blackmagic Design or Resolume. Updated December 2026.</footer></body></html>
