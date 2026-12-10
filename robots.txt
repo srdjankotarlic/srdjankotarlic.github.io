@@ -6,3 +6,4 @@ Sitemap: https://srdjankotarlic.github.io/protimer/sitemap.xml
 Sitemap: https://srdjankotarlic.github.io/pptbridge-sk-obs/sitemap.xml
 Sitemap: https://srdjankotarlic.github.io/stagedeck/sitemap.xml
 Sitemap: https://srdjankotarlic.github.io/showslate/sitemap.xml
+Sitemap: https://srdjankotarlic.github.io/stream-deck-mega-pack/sitemap.xml
