@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Church Slides, Countdown &amp; Livestream Setup on a Budget</title>
+<meta name="author" content="Srdjan Kotarlic">
+<meta name="description" content="A low-cost church media setup: sermon slides with Presenter View, a pre-service countdown and sermon timer, clean slides in the OBS livestream, lower thirds and one-button Stream Deck control.">
+<link rel="canonical" href="https://srdjankotarlic.github.io/guides/church-slides-countdown-livestream/">
+<meta property="og:type" content="article"><meta property="og:url" content="https://srdjankotarlic.github.io/guides/church-slides-countdown-livestream/">
+<meta property="og:title" content="Church Slides, Countdown &amp; Livestream Setup on a Budget"><meta property="og:description" content="Sermon slides with Presenter View, a pre-service countdown, a sermon timer, slides in the OBS livestream and one-button control for volunteers.">
+<meta property="og:image" content="https://srdjankotarlic.github.io/stagedeck/media/stagedeck-social-preview.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@SKotarlic">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Is there free presentation software for churches?","acceptedAnswer":{"@type":"Answer","text":"Yes. OpenLP and FreeShow are free, open-source worship programs for song lyrics and Bible verses. For sermon slides and announcements that arrive as PowerPoint or PDF files, StageDeck is a free, open-source playback desk for Windows and macOS."}},
+{"@type":"Question","name":"How do I show a countdown on the projector before church starts?","acceptedAnswer":{"@type":"Answer","text":"Run a countdown timer app on the presentation computer and send it fullscreen to the projector. ProTimer can show a countdown on the main screen and a separate sermon timer on a stage monitor at the same time, and the same countdown can go into OBS for the livestream."}},
+{"@type":"Question","name":"How do I put PowerPoint slides into a church livestream in OBS?","acceptedAnswer":{"@type":"Answer","text":"Display Capture works, but it can leak the desktop, notifications and PowerPoint windows into the stream. A presentation source plugin such as PPTBridge SK puts PDF and PowerPoint slides into OBS as a clean source, while the operator sees the current and next slide."}},
+{"@type":"Question","name":"Can a volunteer run slides, timer and stream from one Stream Deck?","acceptedAnswer":{"@type":"Answer","text":"Yes. StageDeck and ProTimer include ready Stream Deck XL profiles, and OBS has native Stream Deck support. Label keys with plain words such as SERMON, COUNTDOWN and LIVE so a new volunteer can run the service without training on every program."}}]}
+</script>
+</head><body>
+<header><nav><a href="/">Home</a><a href="/guides/church-slides-countdown-livestream/">Church setup</a><a href="/guides/news-ticker-obs-vmix/">Ticker guide</a><a href="/guides/stream-deck-icons-live-production/">Stream Deck icons</a><a href="https://github.com/srdjankotarlic">GitHub</a></nav></header>
+<main>
+<h1>Church slides, countdown and livestream on a budget</h1>
+<p class="lead">Most church media teams are volunteers with one laptop, one projector and a livestream. This guide shows a simple Sunday setup: sermon slides that never show the desktop, a countdown before the service, a timer the preacher can see, clean slides in the stream and buttons a new volunteer can understand.</p>
+<p><i>By Srdjan Kotarlic. I make several of the tools below, and I say which ones are free and what the paid ones cost. Use whatever fits your church.</i></p>
+
+<h2>What a typical Sunday needs</h2>
+<table>
+<thead><tr><th>Job</th><th>Free option</th><th>Low-cost option</th></tr></thead>
+<tbody>
+<tr><td>Song lyrics and Bible verses</td><td>OpenLP, FreeShow</td><td>ProPresenter (paid)</td></tr>
+<tr><td>Sermon slides and announcements (PowerPoint, PDF)</td><td><a href="https://srdjankotarlic.github.io/stagedeck/">StageDeck</a></td><td>-</td></tr>
+<tr><td>Countdown before the service and a sermon timer</td><td>-</td><td><a href="https://srdjankotarlic.github.io/protimer/">ProTimer</a>, $1 once</td></tr>
+<tr><td>Slides inside the OBS livestream</td><td>OBS Display Capture</td><td><a href="https://srdjankotarlic.github.io/pptbridge-sk-obs/">PPTBridge SK</a>, $2 once</td></tr>
+<tr><td>Name and scripture lower thirds</td><td><a href="https://srdjankotarlic.github.io/showslate/">ShowSlate</a> (Mac, beta)</td><td><a href="https://srdjankotarlic.github.io/protimer/kyron-studio/">Kyron Studio</a>, $4 once</td></tr>
+<tr><td>Buttons for volunteers</td><td>Free Stream Deck starter icons</td><td><a href="https://srdjankotarlic.github.io/stream-deck-mega-pack/">Stream Deck Mega Pack</a>, $5 once</td></tr>
+</tbody></table>
+<p>Lyrics software is its own world, and OpenLP, FreeShow and ProPresenter do it well. The rest of this guide covers the jobs around it.</p>
+
+<h2>1. Sermon slides without showing the desktop</h2>
+<p>The usual Sunday problems: the guest speaker's PowerPoint arrives on a USB stick, the projector shows the desktop while someone hunts for the file, and Presenter View opens on the big screen instead of the pulpit monitor.</p>
+<ol>
+<li>Before the service, load every deck and PDF (sermon, announcements, offering, giving details) into one list, in order.</li>
+<li>Give each screen a fixed job: the projector shows <b>slides only</b>, the pulpit or stage monitor shows <b>Presenter View</b> with notes and the next slide.</li>
+<li>Selecting the next file must never put it on the projector. Only a deliberate GO should.</li>
+</ol>
+<p><a href="https://srdjankotarlic.github.io/stagedeck/">StageDeck</a> is a free, open-source desk built exactly for this. You get a 32-slot cue grid for every deck and PDF, and a click only selects; nothing goes live until you press GO. Each display has a fixed role (Slides, Presenter View or Controls), on up to three displays. PowerPoint files play in real PowerPoint, so animations and video work; PDFs play without Office. It runs on Windows 10/11 and macOS 13+.</p>
+<p>More detail: <a href="https://srdjankotarlic.github.io/stagedeck/guides/switch-between-powerpoint-presentations.html">switch between PowerPoint presentations without showing the desktop</a> and <a href="https://srdjankotarlic.github.io/stagedeck/guides/presenter-view-on-wrong-screen.html">fix Presenter View opening on the wrong screen</a>.</p>
+
+<h2>2. Countdown before the service and a sermon timer</h2>
+<p>Two timers help almost every church. A <b>countdown on the main screen</b> brings people to their seats on time and gives the band a clear start. A <b>sermon timer on a stage monitor</b> lets the preacher see the time without looking at a phone, and turns amber, then red, as the end gets close.</p>
+<p><a href="https://srdjankotarlic.github.io/protimer/">ProTimer</a> (my desktop app, $1 once, not to be confused with other timers of the same name) runs up to three timers at once. You decide what each display shows: the countdown on the projector, the sermon timer on the stage monitor, and the same countdown as an OBS overlay for the livestream. You can add or remove 1, 5 or 10 minutes without stopping the timer, and send a short message to the speaker. It runs on Windows 10/11 x64 and Apple Silicon Macs.</p>
+<p>Setup tips: <a href="https://srdjankotarlic.github.io/protimer/guides/warning-colors-overtime-speaker-messages.html">warning colors, overtime and speaker messages</a>.</p>
+
+<h2>3. Clean slides in the livestream</h2>
+<p>Many churches put the projector picture into OBS with Display Capture. It works, but the stream can show the desktop, pop-up notifications or the PowerPoint editor whenever something goes wrong, and it often needs a second computer to be safe.</p>
+<p><a href="https://srdjankotarlic.github.io/pptbridge-sk-obs/">PPTBridge SK</a> ($2 once) puts PDF and PowerPoint slides into OBS as their own source, so the stream only ever shows the slide. The operator gets the current and next slide, a timer and a cue list. It works with OBS Studio 30+ on Windows x64 and Apple Silicon Macs. Guide: <a href="https://srdjankotarlic.github.io/pptbridge-sk-obs/guides/powerpoint-obs-without-display-capture.html">PowerPoint in OBS without Display Capture</a>.</p>
+
+<h2>4. Lower thirds for names and scripture</h2>
+<p>A lower third with the speaker's name or the scripture reference makes the stream look finished. Two options:</p>
+<ul>
+<li><a href="https://srdjankotarlic.github.io/protimer/kyron-studio/">Kyron Studio</a> ($4 once) renders lower thirds and scrolling tickers offline as transparent WebM or MOV files that you add to OBS or vMix as media.</li>
+<li><a href="https://srdjankotarlic.github.io/showslate/">ShowSlate</a> is a free Mac app (public beta) with layered scenes, lower thirds, timers and Preview/Program switching for small local events.</li>
+</ul>
+<p>Full walkthrough: <a href="/guides/news-ticker-obs-vmix/">how to add a ticker or lower third to OBS and vMix</a>.</p>
+
+<h2>5. One-button control for volunteers</h2>
+<p>A Stream Deck turns a complicated booth into a few labelled keys. StageDeck and ProTimer both include ready profiles for the 32-key Stream Deck XL, ProTimer can also be controlled from Bitfocus Companion, and OBS has native Stream Deck support. Use plain words on the keys (SERMON, ANNOUNCEMENTS, COUNTDOWN, LIVE) and one colour per job, so a volunteer who has never used the booth can still run the service.</p>
+<p>For ready-made keys, the free starter icon packs and the <a href="https://srdjankotarlic.github.io/stream-deck-mega-pack/">Stream Deck Mega Pack</a> ($5 once, OBS, vMix, ATEM and more) are on <a href="/guides/stream-deck-icons-live-production/">this page about Stream Deck icons</a>.</p>
+
+<h2>A simple Sunday checklist</h2>
+<ol>
+<li>Copy every file to the presentation computer before the service. Never run slides from a USB stick or a cloud folder.</li>
+<li>Open each deck once on that computer, with the real projector connected, to catch missing fonts and videos.</li>
+<li>Check the display roles: slides on the projector, Presenter View and timer on the stage monitor.</li>
+<li>Start the countdown 10 to 15 minutes before the service, on the projector and in the stream.</li>
+<li>Set the sermon timer with the pastor before the service, including what the colours mean.</li>
+<li>Turn off notifications and sleep on the presentation computer.</li>
+<li>After the service, write down what went wrong and fix it before next Sunday.</li>
+</ol>
+
+<h2>FAQ</h2>
+<p><b>Is there free presentation software for churches?</b> Yes. OpenLP and FreeShow are free and open source for lyrics and Bible verses. For PowerPoint and PDF files, <a href="https://srdjankotarlic.github.io/stagedeck/">StageDeck</a> is free and open source.</p>
+<p><b>How do I show a countdown before church starts?</b> Run a countdown app on the presentation computer and send it fullscreen to the projector. ProTimer can show the countdown on the projector and a sermon timer on the stage monitor at the same time.</p>
+<p><b>How do I put PowerPoint into an OBS livestream?</b> Display Capture works but can leak the desktop. A presentation source such as PPTBridge SK sends only the slides to OBS.</p>
+<p><b>Do I need a Stream Deck?</b> No. Every tool here runs from its own window. A Stream Deck just makes the booth easier for volunteers.</p>
+</main>
+<footer>Written by Srdjan Kotarlic, the developer of StageDeck, ProTimer, PPTBridge SK, Kyron Studio, ShowSlate and the Stream Deck packs, so weigh my recommendations accordingly. Not affiliated with OpenLP, FreeShow, Renewed Vision (ProPresenter), OBS Project, Elgato or Bitfocus. Updated December 2026.</footer></body></html>

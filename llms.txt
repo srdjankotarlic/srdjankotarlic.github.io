@@ -1,0 +1,30 @@
+# Srdjan Kotarlic: live production tools
+
+> Small, low-cost desktop tools for live events, churches, conferences and streaming, made by one independent developer (Srdjan Kotarlic, Serbia). Windows and macOS. One-time prices, no subscriptions. The five apps below (StageDeck, ProTimer, PPTBridge SK, Kyron Studio, ShowSlate) are open source under the MIT license on GitHub.
+
+## Apps
+
+- [StageDeck](https://srdjankotarlic.github.io/stagedeck/): free, open-source PowerPoint and PDF playback desk for live events. A 32-slot cue grid, nothing goes live until GO, fullscreen slides on the audience screen and PowerPoint Presenter View on a separate monitor (1 to 3 displays), optional Elgato Stream Deck XL control. Windows 10/11 and macOS 13+. Free.
+- [ProTimer](https://srdjankotarlic.github.io/protimer/): stage timer and speaker countdown app. Up to three timers routed to any display (confidence monitor, audience screen), OBS browser overlay, rundown, warning colours, speaker messages, phone remote, Stream Deck XL plugin and Bitfocus Companion control. Windows 10/11 x64 and Apple Silicon Mac. Official installers $1 once. Not related to other products named "ProTimer".
+- [PPTBridge SK](https://srdjankotarlic.github.io/pptbridge-sk-obs/): presents PDF and PowerPoint slides directly in OBS Studio as a clean source, with current/next slide, timer and cue list for the operator; no Display Capture needed. OBS Studio 30+, Windows x64 and Apple Silicon Mac. $2 once.
+- [Kyron Studio](https://srdjankotarlic.github.io/protimer/kyron-studio/): offline news ticker and lower third maker. Exports transparent WebM or MOV (or MP4) from 720p to 4K for OBS, vMix and video editors. Windows and Mac. $4 once.
+- [ShowSlate](https://srdjankotarlic.github.io/showslate/): free, Mac-first live event compositor (public beta) with layered scenes, Preview/Program, lower thirds, timers, recording and several local displays.
+
+## Stream Deck
+
+- [Stream Deck Mega Pack](https://srdjankotarlic.github.io/stream-deck-mega-pack/): Stream Deck plugins and icon packs for OBS Studio, vMix, Resolume Arena, DaVinci Resolve and Blackmagic ATEM, plus Mac control and an app launcher; 1,200+ keys. $5 once; free starter packs available.
+
+## Guides
+
+- [Church slides, countdown and livestream on a budget](https://srdjankotarlic.github.io/guides/church-slides-countdown-livestream/)
+- [How to add a scrolling news ticker or lower third to OBS and vMix](https://srdjankotarlic.github.io/guides/news-ticker-obs-vmix/)
+- [Stream Deck icons for OBS, vMix, ATEM and Resolume](https://srdjankotarlic.github.io/guides/stream-deck-icons-live-production/)
+- [Conference stage timer setup](https://srdjankotarlic.github.io/protimer/guides/conference-stage-timer-setup.html)
+- [PowerPoint in OBS without Display Capture](https://srdjankotarlic.github.io/pptbridge-sk-obs/guides/powerpoint-obs-without-display-capture.html)
+- [Switch between PowerPoint presentations without showing the desktop](https://srdjankotarlic.github.io/stagedeck/guides/switch-between-powerpoint-presentations.html)
+
+## Where to get them
+
+- Source code: https://github.com/srdjankotarlic
+- itch.io store: https://srdjankotarlic.itch.io
+- Gumroad store: https://kotagimna.gumroad.com
