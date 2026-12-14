@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PowerPoint black or frozen in OBS? A two-slide rehearsal</title>
+<meta name="description" content="Check what OBS actually records, isolate a frozen PowerPoint window and prepare a clean PDF fallback before your event.">
+<link rel="canonical" href="https://srdjankotarlic.github.io/guides/powerpoint-black-screen-obs/">
+<link rel="stylesheet" href="/style.css">
+<style>video,img{display:block;width:100%;border-radius:10px}main{max-width:800px}li{margin-bottom:1em}figure{margin:1em 0}figcaption{color:var(--mut)}code{color:#9cdbff}</style></head>
+<body><main><a href="/">Srdjan Kotarlic / Live production tools</a>
+<h1>PowerPoint looks fine on stage. Why is OBS black or stuck on slide one?</h1>
+<p>PowerPoint can open the slide show in a different window from the editor. Before changing drivers or rebuilding your scene, check which window reaches the recording.</p>
+<h2>Run a two-slide test</h2>
+<ol><li>Use a copy of your presentation. Pick two visibly different slides and add a harmless speaker note such as “operator check”. Start the slide show first.</li>
+<li>In a rehearsal scene, open Window Capture properties and select the running slide show. Keep the editing window and Presenter View out of the audience scene. If the source is black, check that it is visible, above the background and fitted to the canvas.</li>
+<li>Record locally. Advance once, wait three seconds, then go back. In Studio Mode check Program too. Play back the file and confirm you see both slides in sequence without the test note.</li></ol>
+<p>If the recording is correct, keep your existing setup. If the slide never changes, reselect the slide show while it is running. For static slides, prepare a PDF backup before doors open.</p>
+<h2>Use a PDF backup without capturing a window</h2>
+<p>Export slides only from PowerPoint. Check page breaks, fonts and the final slide. PDF drops animations, video and click-by-click builds. For a staged reveal, use a separate page for each step.</p>
+<figure><video controls playsinline preload="none" poster="/pptbridge-sk-obs/assets/demo-preview.png" src="/pptbridge-sk-obs/assets/pptbridge-demo-short.mp4"></video><figcaption>PPTBridge SK in OBS. The steps below also work as a text walkthrough.</figcaption></figure>
+<ol><li>With PPTBridge SK installed, add <code>PPTBridge SK Slide</code> in Sources, select the PDF and fit it to the scene. Use the source buttons to repeat the test.</li>
+<li>For a separate confidence monitor, add <code>PPTBridge SK Presenter</code> in a separate scene and select the same file. Keep that scene off Program.</li>
+<li>Need animations? Select the same PPTX in both sources and use <code>Start / Restart PowerPoint Live Mode</code> in source properties. Rehearse the actual transitions and keep your PDF scene ready.</li></ol>
+<figure><img loading="lazy" src="/pptbridge-sk-obs/assets/workflow-overview.png" alt="PPTBridge SK slide and presenter workflow in OBS"><figcaption>Check the audience output separately from the operator view.</figcaption></figure>
+<h2>Check compatibility before buying</h2>
+<p>OBS Studio 30+ on Windows 10/11 x64 or an Apple Silicon Mac. Live PPTX requires desktop PowerPoint. PDFs need neither PowerPoint nor a separate PDF reader.</p>
+<a class="btn p" href="https://srdjankotarlic.itch.io/pptbridge-sk">Get PPTBridge SK on itch.io · $2+</a>
+<p>Planning an intermission? <a href="/obs-countdown/">Create a free OBS countdown</a>. For independent speaker timing and phone control, <a href="https://srdjankotarlic.itch.io/protimer">get ProTimer from $1</a>.</p>
+</main></body></html>
