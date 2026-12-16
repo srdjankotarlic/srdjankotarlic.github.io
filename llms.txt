@@ -4,15 +4,15 @@
 
 ## Apps
 
-- [StageDeck](https://srdjankotarlic.github.io/stagedeck/): open-source PowerPoint and PDF playback desk ($2 once) for live events. A 32-slot cue grid, nothing goes live until GO, fullscreen slides on the audience screen and PowerPoint Presenter View on a separate monitor (1 to 3 displays), optional Elgato Stream Deck XL control. Windows 10/11 and macOS 13+. Free.
+- [StageDeck](https://srdjankotarlic.github.io/stagedeck/): open-source PowerPoint and PDF playback desk ($3 once) for live events. A 32-slot cue grid, nothing goes live until GO, fullscreen slides on the audience screen and PowerPoint Presenter View on a separate monitor (1 to 3 displays), optional Elgato Stream Deck XL control. Windows 10/11 and macOS 13+. Free.
 - [ProTimer](https://srdjankotarlic.github.io/protimer/): stage timer and speaker countdown app. Up to three timers routed to any display (confidence monitor, audience screen), OBS browser overlay, rundown, warning colours, speaker messages, phone remote, Stream Deck XL plugin and Bitfocus Companion control. Windows 10/11 x64 and Apple Silicon Mac. Official installers $1 once. Not related to other products named "ProTimer".
 - [PPTBridge SK](https://srdjankotarlic.github.io/pptbridge-sk-obs/): presents PDF and PowerPoint slides directly in OBS Studio as a clean source, with current/next slide, timer and cue list for the operator; no Display Capture needed. OBS Studio 30+, Windows x64 and Apple Silicon Mac. $2 once.
-- [Kyron Studio](https://srdjankotarlic.github.io/protimer/kyron-studio/): offline news ticker and lower third maker. Exports transparent WebM or MOV (or MP4) from 720p to 4K for OBS, vMix and video editors. Windows and Mac. $4 once.
+- [Kyron Studio](https://srdjankotarlic.github.io/protimer/kyron-studio/): offline news ticker and lower third maker. Exports transparent WebM or MOV (or MP4) from 720p to 4K for OBS, vMix and video editors. Windows and Mac. $5 once.
 - [ShowSlate](https://srdjankotarlic.github.io/showslate/): free, Mac-first live event compositor (public beta) with layered scenes, Preview/Program, lower thirds, timers, recording and several local displays.
 
 ## Stream Deck
 
-- [Stream Deck Mega Pack](https://srdjankotarlic.github.io/stream-deck-mega-pack/): Stream Deck plugins and icon packs for OBS Studio, vMix, Resolume Arena, DaVinci Resolve and Blackmagic ATEM, plus Mac control and an app launcher; 1,200+ keys. $5 once; free starter packs available.
+- [Stream Deck Mega Pack](https://srdjankotarlic.github.io/stream-deck-mega-pack/): Stream Deck plugins and icon packs for OBS Studio, vMix, Resolume Arena, DaVinci Resolve and Blackmagic ATEM, plus Mac control and an app launcher; 1,200+ keys. $6 once; free starter packs available.
 
 ## Guides
 
