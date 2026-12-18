@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hybrid Event AV Rehearsal Checklist: OBS, Slides, Timers &amp; Teleprompter</title><meta name="description" content="A practical 12-minute AV rehearsal for hybrid conferences: test PowerPoint and PDF slides, private presenter notes, confidence monitor, countdown, lower thirds and OBS output.">
+<meta name="author" content="Srdjan Kotarlic"><link rel="canonical" href="https://srdjankotarlic.github.io/guides/hybrid-event-av-rehearsal-checklist/">
+<meta property="og:type" content="article"><meta property="og:title" content="Hybrid Event AV Rehearsal Checklist: OBS, Slides, Timers &amp; Teleprompter">
+<meta property="og:description" content="A practical 12-minute AV rehearsal for hybrid conferences: test PowerPoint and PDF slides, private presenter notes, confidence monitor, countdown, lower thirds and OBS output."><meta property="og:url" content="https://srdjankotarlic.github.io/guides/hybrid-event-av-rehearsal-checklist/">
+<meta property="og:image" content="https://srdjankotarlic.github.io/pptbridge-sk-obs/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Hybrid Event AV Rehearsal Checklist: OBS, Slides, Timers & Teleprompter", "description": "A practical 12-minute AV rehearsal for hybrid conferences: test PowerPoint and PDF slides, private presenter notes, confidence monitor, countdown, lower thirds and OBS output.", "mainEntityOfPage": "https://srdjankotarlic.github.io/guides/hybrid-event-av-rehearsal-checklist/", "datePublished": "2026-12-18", "dateModified": "2026-12-18", "author": {"@type": "Person", "name": "Srdjan Kotarlic", "url": "https://srdjankotarlic.github.io/"}, "image": "https://srdjankotarlic.github.io/pptbridge-sk-obs/assets/og-image.png"}</script>
+</head><body>
+<header><nav><a href="/">Home</a><a href="/guides/church-slides-countdown-livestream/">Church setup</a><a href="/guides/powerpoint-black-screen-obs/">PowerPoint troubleshooting</a><a href="/guides/news-ticker-obs-vmix/">Ticker guide</a></nav></header>
+<main>
+<h1>Hybrid event AV rehearsal checklist: OBS, slides, timers and teleprompter</h1>
+<p class="lead">A rehearsal should prove that the audience sees the correct program and the speaker sees the correct prompts. Set aside twelve minutes before guests arrive to check the chain from the presenter's laptop to the room screens and livestream.</p>
+<p>By <a href="/" rel="author">Srdjan Kotarlic</a>, independent developer of live-production tools. Several tools mentioned here are my own software.</p>
+<h2>Before the rehearsal: assign the outputs</h2>
+<p>Write down the purpose of each output before opening the show file. Give every connected screen a job and label the corresponding OBS scene or output.</p>
+<div class="grid">
+<article class="card"><h3>Audience</h3><p>Projector and livestream. Show the actual slides, the camera and any graphics the audience needs.</p></article>
+<article class="card"><h3>Presenter</h3><p>Confidence monitor, speaker notes, current and next slide, countdown, or private script.</p></article>
+<article class="card"><h3>Operator</h3><p>Preview, cue list, controls, audio meters and a way to return to a safe scene.</p></article>
+</div>
+<h2>Minute 0–3: verify the slide paths</h2>
+<ol>
+<li>Use a small test PowerPoint with a black slide, bright text, a build or animation, and a short embedded video. Keep a PDF copy as a fallback.</li>
+<li>On the projector and OBS Program, advance through every test slide. Confirm the aspect ratio, readability, and embedded playback on the actual presentation computer.</li>
+<li>Put identifiable text in the presenter notes, such as PRIVATE REHEARSAL NOTE, and inspect the actual program recording. The private note should only appear where the speaker needs it.</li>
+<li>Close and reopen the test presentation, and repeat the first two slides. Confirm you have a recovery workflow before opening the real decks.</li>
+</ol>
+<p>For PowerPoint or PDF slides inside OBS, <a href="https://srdjankotarlic.itch.io/pptbridge-sk">PPTBridge SK</a> provides separate slide and presenter sources. It supports OBS Studio 30+ on Windows x64 and Apple Silicon Mac. Desktop PowerPoint is needed for live PPTX playback. For a room-first cue desk with several presentations, consider <a href="https://srdjankotarlic.itch.io/stagedeck">StageDeck</a>. Read the <a href="/guides/powerpoint-black-screen-obs/">two-slide OBS troubleshooting guide</a> if the slide source freezes or goes black.</p>
+<h2>Minute 3–6: test the speaker countdown</h2>
+<p>Set a two-minute timer for rehearsal. Verify that the presenter can read it from the speaking position. Ask a second operator to confirm the room and stream do not accidentally show a private timing display. Pause, resume and reset the timer once.</p>
+<p>Use a dedicated timing app if you need several concurrent timers or a separate display. <a href="https://srdjankotarlic.itch.io/protimer">ProTimer</a> provides countdowns, a confidence-monitor workflow, OBS overlay and Stream Deck XL control on Windows x64 and Apple Silicon Mac. A simple OBS browser overlay can also work for a single visible timer.</p>
+<h2>Minute 6–9: rehearse a script with the teleprompter</h2>
+<ol>
+<li>Paste a short script containing three paragraphs. Open the free <a href="https://srdjankotarlic.itch.io/prompterdeck">PrompterDeck</a> app and select the display or webcam overlay appropriate for the speaker.</li>
+<li>For a private OBS reading surface, use the OBS Custom Browser Dock workflow. Pin the dock where the operator or presenter can see it. A regular Browser Source is appropriate only if text is intended to appear in Program.</li>
+<li>If using speech-following, finish the one-time model download before the event. Read a paragraph, pause, and deliberately skip ahead. Check that the app follows the intended passage, and practise a manual-scroll fallback with the keyboard or clicker.</li>
+<li>Record another short Program clip and inspect it for private script text. Test the microphone separately so you know the result reaches the stream.</li>
+</ol>
+<p>See the detailed <a href="https://srdjankotarlic.github.io/prompterdeck/obs-teleprompter.html">OBS teleprompter setup guide</a>. PrompterDeck is available free for Windows and Mac.</p>
+<h2>Minute 9–12: test the graphics and recovery scene</h2>
+<p>Use a realistic long speaker name and a title that contains accents. Confirm text is legible on both the projector and a small stream-player window. Place lower thirds within your safe area and make sure they do not overlap a slide title or timer.</p>
+<p>If you use pre-rendered graphics, test a full loop and inspect the first and last frames. <a href="https://srdjankotarlic.itch.io/kyron-studio">Kyron Studio</a> can export transparent lower thirds and scrolling tickers for OBS or vMix. For detailed file-format and setup advice, read the <a href="/guides/news-ticker-obs-vmix/">ticker and lower-third guide</a>.</p>
+<p>Finally, switch to a standby scene with an event title or holding graphic. Confirm that you can return to slides, microphone audio and camera in a predictable order. Save your show file and write down the fallback plan.</p>
+<h2>What to check just before doors open</h2>
+<ul><li>The audience sees only intended content.</li><li>The presenter can read the notes, next slide and timing information.</li><li>The operator can advance, cut to standby and recover without hunting for windows.</li><li>Audio, graphics and the test recording have been inspected.</li><li>Backup PDF and presentation files are accessible locally.</li></ul>
+<section class="card" id="winter-sale-2026">
+<h2>Build your event toolkit during the itch.io Winter Sale</h2>
+<p>My paid collection includes PPTBridge SK, ProTimer, StageDeck, Kyron Studio, Stream Deck Mega Pack and three indie games. Individual items are 30% off through 5 January 2027. The full collection is $12.</p>
+<a class="btn p" href="https://itch.io/s/242110/winter-sale-2026-live-production-tools-games?utm_source=av_rehearsal_guide&amp;utm_medium=referral&amp;utm_campaign=winter_sale_2026">Shop the Winter Sale on itch.io</a>
+</section>
+<script>if (Date.now() >= Date.parse("2027-01-05T18:00:00Z")) document.getElementById("winter-sale-2026").hidden=true;</script>
+<p><a href="/">Explore all live-production tools and guides</a></p>
+</main><footer>© 2026 Srdjan Kotarlic · Independent developer · <a href="https://srdjankotarlic.itch.io/">itch.io storefront</a></footer>
+</body></html>
