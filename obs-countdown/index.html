@@ -3,13 +3,17 @@
 <title>Free OBS Countdown Overlay | Transparent Browser Source</title>
 <meta name="description" content="Build a transparent OBS countdown for a stream intro or conference break. Preview the final seconds and copy a Browser Source URL. No sign-up.">
 <link rel="canonical" href="https://srdjankotarlic.github.io/obs-countdown/">
+<link rel="icon" href="clock.svg" type="image/svg+xml">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0d1420;color:#f4f7ff;font:17px/1.55 system-ui}main{max-width:750px;padding:24px;margin:auto}a{color:#87d8ff}h1,h2{line-height:1.14;letter-spacing:-.035em}h1{font-size:clamp(32px,6vw,52px)}section{background:radial-gradient(ellipse at bottom,#254264,#101b30);border:1px solid #36516e;border-radius:18px;text-align:center;padding:5% 0;margin:22px 0;container-type:inline-size}strong{display:block;letter-spacing:.15em;font-size:4cqw;text-transform:uppercase;white-space:nowrap}output{font:bold 26cqw/1.13 ui-monospace,monospace;letter-spacing:-.06em;text-shadow:0 2px 10px #0009}form{display:flex;gap:12px;flex-wrap:wrap}label{flex:1 1 120px}label:last-child{flex:2 1 220px}input,button{font:inherit;border:1px solid #46607e;border-radius:9px;padding:11px;color:inherit;background:#17263a}input{width:100%}button{cursor:pointer;margin:12px 4px 12px 0}#copy{background:#77efcf;color:#072720;font-weight:700}li{margin-bottom:12px}aside{border-top:1px solid #36516e;margin-top:32px}body.live, .live section{background:transparent}.live main{display:none}.live section{border:0;margin:0;padding:0;position:fixed;inset:0;display:grid;align-content:center;text-shadow:0 2px 8px #000}
+
+main{max-width:890px;padding:30px 5%}.mast{display:flex;align-items:center;gap:12px;color:#d0def1;text-decoration:none;font-size:15px;font-weight:600}.mast img{border-radius:10px;outline:1px solid #3d5166}h1{margin:20px 0 6px}h1+p{color:#b6c7d9;max-width:58ch;margin:0 0 18px}.quick{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:16px}.quick button{font-size:14px;font-weight:600;border-radius:18px;background:transparent;margin:0;padding:5px 12px}.quick button:hover,button:hover{border-color:#77efcf}label{font-size:14px;color:#b6c7d9}label input{display:block;margin-top:5px;color:white;font-size:18px;font-weight:600}#url{font:14px ui-monospace,monospace;color:#abc4e6}#copy{margin-top:0}#msg{color:#77efcf}section{margin:18px 0 8px}aside{padding-bottom:26px}
 </style>
 <main>
-<a href="/protimer/">ProTimer · by Srdjan Kotarlic</a>
+<a class="mast" href="/protimer/"><img src="clock.svg" alt="" width="36" height="36">ProTimer · by Srdjan Kotarlic</a>
 <h1>Free OBS countdown overlay</h1>
 <p>Set a break length, preview the ending and copy the link into OBS. Only the label and clock appear on air. No account or tracking.</p>
+<nav class="quick" aria-label="Set break duration"><button data-secs="30">30 sec</button><button data-secs="60">1 min</button><button data-secs="300">5 min</button><button data-secs="600">10 min</button><button data-secs="900">15 min</button></nav>
 <form id="settings" onsubmit="return false">
 <label>Minutes<input id="mins" type="number" required min="0" max="99" value="5"></label>
 <label>Seconds<input id="secs" type="number" required min="0" max="59" value="0"></label>
@@ -70,6 +74,7 @@ if(q.has('time')){
  const play=show(test?Math.min(10,n):n,label)
  if(test)play()
  }
+ document.querySelectorAll('[data-secs]').forEach(b=>b.onclick=()=>{const n=Number(b.dataset.secs);el('#mins').value=Math.floor(n/60);el('#secs').value=n%60;update()})
  el('form').oninput=()=>update()
  el('#demo').onclick=()=>update(true)
  el('#reset').onclick=()=>update()
