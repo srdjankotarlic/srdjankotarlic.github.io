@@ -17,6 +17,8 @@
 
 ## Guides
 
+- [Check that PowerPoint notes stay off the OBS stream](https://srdjankotarlic.github.io/guides/obs-powerpoint-speaker-notes/) · [Bahasa Indonesia](https://srdjankotarlic.github.io/guides/obs-powerpoint-speaker-notes/id/)
+
 - [Church slides, countdown and livestream on a budget](https://srdjankotarlic.github.io/guides/church-slides-countdown-livestream/)
 - [How to add a scrolling news ticker or lower third to OBS and vMix](https://srdjankotarlic.github.io/guides/news-ticker-obs-vmix/)
 - [Stream Deck icons for OBS, vMix, ATEM and Resolume](https://srdjankotarlic.github.io/guides/stream-deck-icons-live-production/)

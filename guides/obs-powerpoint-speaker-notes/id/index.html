@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cara menampilkan PowerPoint di OBS tanpa catatan pembicara | PPTBridge SK</title>
+<meta name="description" content="Coba dua slide gratis di OBS sebelum siaran. Periksa rekaman saat beralih dari slide ke kamera dan pastikan catatan hanya terlihat di monitor pembicara.">
+<link rel="canonical" href="https://srdjankotarlic.github.io/guides/obs-powerpoint-speaker-notes/id/">
+<link rel="alternate" hreflang="en" href="https://srdjankotarlic.github.io/guides/obs-powerpoint-speaker-notes/">
+<link rel="alternate" hreflang="id" href="https://srdjankotarlic.github.io/guides/obs-powerpoint-speaker-notes/id/">
+<link rel="alternate" hreflang="x-default" href="https://srdjankotarlic.github.io/guides/obs-powerpoint-speaker-notes/">
+<meta property="og:url" content="https://srdjankotarlic.github.io/guides/obs-powerpoint-speaker-notes/id/">
+<meta property="og:title" content="Apakah catatan PowerPoint ikut terlihat di siaran OBS?">
+<meta property="og:description" content="Coba dua slide dan periksa rekaman sebelum siaran dimulai.">
+<meta property="og:locale" content="id_ID">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://srdjankotarlic.github.io/poster.jpg">
+<link rel="stylesheet" href="/studio.css">
+<style>
+h1{font-size:clamp(36px,4.1vw,61px);margin:16px 0;line-height:1.01;text-wrap:balance}
+.grid{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:5%;align-items:center;margin:32px 0}
+form label{display:flex;gap:12px;border-top:1px solid #bbc9c3;padding:11px 0;font:500 17px/1.42 system-ui;color:inherit;letter-spacing:0;text-transform:none;cursor:pointer}
+input{accent-color:#007154;flex:none;width:21px;height:21px}
+output{font-weight:700;color:#00694c}
+button{font-size:15px;border:0;background:none;text-decoration:underline;cursor:pointer;padding:14px;color:#132831}
+video::cue{color:#fff;background-color:#10232b;font:600 1em system-ui}figure{padding:26px 15px}figcaption{font-size:12px}
+.buy{display:inline-block}
+section.notes{border-top:1px solid #b7bcb8;margin:38px 0 18px;padding:24px 0}
+h2{font-size:clamp(26px,3.1vw,41px);letter-spacing:-.04em}
+details{margin:14px 0;padding:14px 0;border-top:1px solid #cdd1cd}
+p{max-width:73ch}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #087153;outline-offset:4px}
+@media(max-width:820px){.grid{grid-template-columns:1fr;gap:20px}figure video{width:min(75%,265px)}header a{font-size:15px}.brand{font-size:17px}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="/pptbridge-sk-obs/"><i>SK</i> PPTBridge SK</a><a href="../" hreflang="en" lang="en">English ↗</a></header>
+<main>
+<section class="grid">
+<div>
+<small>OBS Studio &nbsp; / &nbsp; Sebelum siaran</small>
+<h1>Apakah penonton bisa membaca <em>catatan PowerPoint?</em></h1>
+<p><a href="../obs-notes-check.pptx" download><strong>Unduh dua slide latihan gratis</strong></a> (26 KB). Buka di PowerPoint versi desktop, lalu mulai merekam di OBS. Anda bisa mencoba dengan pengaturan yang sudah ada.</p>
+<form>
+<label><input type="checkbox"><span>Tampilkan slide hijau <strong>Panel Q&amp;A</strong> di Program. Pastikan catatan “Ask Maya about costs” hanya muncul di monitor pembicara.</span></label>
+<label><input type="checkbox"><span>Beralih ke kamera. Saat kamera masih tampil, majukan presentasi satu slide. Periksa apakah catatan berubah menjadi “Switch to the overhead camera”.</span></label>
+<label><input type="checkbox"><span>Kembali ke slide jingga <strong>Coffee break</strong>. Hentikan dan putar ulang rekaman. Pastikan kedua catatan tadi tidak terlihat, termasuk saat transisi.</span></label>
+<label><input type="checkbox"><span>Buka kembali presentasi yang akan disiarkan dan periksa slide pertama.</span></label>
+<output aria-live="polite" hidden></output> <button type="reset">Ulangi latihan</button>
+</form>
+</div>
+<figure><video controls playsinline preload="metadata" poster="/poster.jpg" src="/pptbridge-rehearsal.mp4?v=silent" aria-label="Ilustrasi pemisahan dua tampilan di OBS">
+<track default kind="subtitles" src="catatan.vtt" srclang="id" label="Bahasa Indonesia">
+</video><figcaption>Ilustrasi · 20 detik · tanpa suara</figcaption></figure>
+</section>
+<section class="notes">
+<h2>Jika catatan ikut terekam</h2>
+<p>Periksa sumber di adegan OBS yang sedang tayang. Sembunyikan <strong>Display Capture</strong> yang menampilkan monitor pembicara. Jika Anda menggunakan <strong>Window Capture</strong>, pilih jendela tayangan slide. Periksa juga adegan yang disisipkan ke adegan lain, lalu rekam ulang.</p>
+<details><summary>Kapan perlu memakai PPTBridge SK?</summary>
+<p>Jika pengaturan tadi sudah cukup, Anda bisa langsung memakainya. Jika operator perlu dua tampilan terpisah, pilih berkas presentasi yang sama untuk dua sumber di OBS. Masukkan <strong>PPTBridge SK Slide</strong> ke adegan Program. Tempatkan <strong>PPTBridge SK Presenter</strong> di adegan terpisah dan arahkan ke monitor pembicara melalui <strong>Fullscreen Projector</strong>.</p>
+<p>Untuk animasi atau video dalam slide, gunakan PowerPoint versi desktop dan pilih <strong>Start / Restart PowerPoint Live Mode</strong>. Uji dengan presentasi asli sebelum acara.</p></details>
+<p>Penginstal resmi untuk Windows x64 dan Mac dengan chip Apple tersedia dengan sekali bayar. <a href="https://github.com/srdjankotarlic/pptbridge-sk-obs">Kode sumber</a> dapat diakses gratis.</p>
+<p><a class="buy" href="https://srdjankotarlic.itch.io/pptbridge-sk?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=pptbridge_sk&amp;utm_content=notes_id">Beli PPTBridge SK di itch.io ↗</a></p>
+<a href="/pptbridge-sk-obs/guides/powerpoint-presenter-notes-obs.html" hreflang="en">Panduan lengkap dalam bahasa Inggris</a>
+</section>
+</main>
+<footer>PPTBridge SK · Hasil latihan hanya ada di tab ini. Ulangi setelah mengganti monitor.</footer>
+<script>
+const form=document.querySelector('form'),output=form.querySelector('output');
+function update(){
+ const n=form.querySelectorAll(':checked').length;
+ output.hidden=false;
+ output.textContent=n===4?'4 dari 4 selesai.':n+' dari 4 selesai';
+}
+form.addEventListener('change',update);
+form.addEventListener('reset',()=>requestAnimationFrame(update));
+window.addEventListener('pageshow',update);
+update();
+</script>
+</body>
+</html>
