@@ -6,7 +6,7 @@
 <link rel="canonical" href="https://srdjankotarlic.github.io/guides/news-ticker-obs-vmix/">
 <meta property="og:type" content="article"><meta property="og:url" content="https://srdjankotarlic.github.io/guides/news-ticker-obs-vmix/">
 <meta property="og:title" content="News Ticker &amp; Lower Thirds for OBS and vMix | Free &amp; Paid Methods"><meta property="og:description" content="Step-by-step: make a looping news ticker or transparent lower third, export it with alpha (WebM/MOV) and add it to OBS as a Media Source or to vMix as an input. Free and paid options.">
-<meta property="og:image" content="https://srdjankotarlic.github.io/pptbridge-sk-obs/assets/og-image.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@SKotarlic">
+<meta property="og:image" content="https://srdjankotarlic.github.io/protimer/kyron-studio/demo/kyron-studio-interface.png"><meta property="og:image:alt" content="Kyron Studio editor with a ticker preview and text controls"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@SKotarlic">
 <link rel="stylesheet" href="/style.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -14,68 +14,91 @@
 "step":[{"@type":"HowToStep","name":"Write the ticker text","text":"Prepare short headlines separated by a divider such as a bullet."},
 {"@type":"HowToStep","name":"Render the ticker as video with alpha","text":"In Kyron Studio pick a design, paste your text, choose the resolution and export WebM or MOV with transparency."},
 {"@type":"HowToStep","name":"Add it to OBS","text":"Add a Media Source, select the file, enable Loop and place it at the bottom of the scene."},
-{"@type":"HowToStep","name":"Add it to vMix","text":"Add Input, choose Video, select the MOV with alpha, enable Loop and put it on an overlay channel."}]},
+{"@type":"HowToStep","name":"Add it to vMix","text":"Add Input, choose Video, select the MOV with alpha, enable Loop and put it on an overlay channel."},
+{"@type":"HowToStep","name":"Check transparency and the loop","text":"Preview the ticker above a moving camera shot. Check the last sponsor and the return to the first name twice."}]},
 {"@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"Can OBS scroll text without extra software?","acceptedAnswer":{"@type":"Answer","text":"Yes. Add a Text source and apply the built-in Scroll filter with a horizontal speed. It works for plain text; a rendered video is easier when you want a branded bar, logos and a consistent look across OBS and vMix."}},
-{"@type":"Question","name":"Which file format keeps transparency?","acceptedAnswer":{"@type":"Answer","text":"WebM (VP9 with alpha) works well in OBS. MOV with alpha is the safer choice for vMix and video editors. MP4 has no transparency, so use it only for full-frame graphics."}},
-{"@type":"Question","name":"Does a pre-rendered ticker need internet?","acceptedAnswer":{"@type":"Answer","text":"No. The ticker is a local video file, so it keeps running if the venue network drops, unlike browser-based graphics."}}]}]}
+{"@type":"Question","name":"Which file format keeps transparency?","acceptedAnswer":{"@type":"Answer","text":"WebM (VP9 with alpha) works well in OBS. MOV with alpha is the safer choice for vMix and video editors. Kyron Studio’s H.264 MP4 is opaque, so use it only for full-frame graphics."}},
+{"@type":"Question","name":"Does a pre-rendered ticker need internet?","acceptedAnswer":{"@type":"Answer","text":"No. The ticker is a local video file, so it keeps running if the venue network drops, even without a browser source."}}]}]}
 </script>
+<style>
+nav{display:flex;flex-wrap:wrap;gap:8px 12px}
+a:focus-visible{outline:3px solid #ffde9e;outline-offset:4px}
+.card{margin-top:1.5rem;border:1px solid #32425b}
+.card h2{margin:0;font-size:1.35rem}
+.card .btn.p{background:#b7293e}
+.card .btn.p:hover{background:#9f2033}
+.card .btn{max-width:100%;margin-right:0;line-height:1.45}
+.card p:last-child{margin-bottom:0}
+</style>
 </head><body>
-<header><nav><a href="/">Home</a><a href="/guides/church-slides-countdown-livestream/">Church setup</a><a href="/guides/news-ticker-obs-vmix/">Ticker guide</a><a href="/guides/stream-deck-icons-live-production/">Stream Deck icons</a><a href="https://github.com/srdjankotarlic">GitHub</a></nav></header>
+<header><nav aria-label="Ticker guide"><a href="#sample">Free MOV sample</a><a href="#free">Free OBS method</a><a href="#obs">OBS playback</a><a href="#vmix">vMix playback</a><a href="#kyron">Kyron Studio</a></nav></header>
 <main>
 <h1>How to add a scrolling news ticker and lower thirds to OBS and vMix</h1>
-<p class="lead">A news-style ticker at the bottom of the screen and a clean name strap for each speaker make a stream or event look produced. Here are three ways to do it, from free to a few dollars, and the exact steps for OBS Studio and vMix.</p>
+<p class="lead">For headlines you need to edit during a show, start with the free OBS Scroll filter. For a sponsor list approved before doors open, you can prepare a transparent video and play the same file over your cameras.</p>
+<section class="card" id="sample" aria-labelledby="sample-heading">
+<h2 id="sample-heading">Try a transparent ticker over your camera</h2>
+<p>Use this eight-second clip to check playback before buying anything. The sample is a 960 × 540 MOV with PNG frames and an alpha channel, at 12 fps. It tests transparency at a reduced frame rate.</p>
+<a class="btn" href="https://srdjankotarlic.github.io/protimer/kyron-studio/demo/kyron-transparent-sample.mov" download>Download the free MOV sample (1.4 MB)</a>
+<p>Place the file over a camera in <a href="#obs">OBS</a> or <a href="#vmix">vMix</a>. Wave a hand just above the bar. Your hand should remain visible there. If a black rectangle covers the camera, check the layer order and whether your playback setup decodes PNG video with alpha.</p>
+</section>
 
-<h2>Option 1: free — OBS Text source with the Scroll filter</h2>
+<h2 id="free">Option 1 · Free scrolling text in OBS</h2>
 <ol>
 <li>In OBS, add a <b>Text (GDI+ / FreeType 2)</b> source and type your headlines on one line.</li>
 <li>Right-click the source → <b>Filters</b> → add <b>Scroll</b> and set a horizontal speed (around 80–150 works for 1080p).</li>
 <li>Put a <b>Color Source</b> bar behind it for contrast.</li>
 </ol>
-<p>Good for quick, plain-text tickers. Limits: styling is basic, it only exists inside OBS, and every operator has to rebuild it by hand.</p>
+<p>Edit the Text source when the wording changes. Save your scene collection to reuse the setup.</p>
 
-<h2>Option 2: browser-based graphics</h2>
+<h2>Option 2 · Browser graphics for changing information</h2>
 <p>HTML graphics tools and templates run as a Browser Source in OBS or a Web Browser input in vMix. They are flexible and can update live, but they need a browser engine running during the show and often an internet connection or a local server.</p>
 
-<h2>Option 3: render the ticker as a video with transparency</h2>
-<p>For a branded, repeatable look that works the same in OBS, vMix and an editor, render the ticker or lower third into a looping video with an alpha channel. This is what I built <a href="https://srdjankotarlic.github.io/protimer/kyron-studio/">Kyron Studio</a> for ($5 once, Windows and Apple Silicon Mac, works offline):</p>
+<h2>Option 3 · Export a transparent video for a fixed sponsor list</h2>
+<p>I built Kyron Studio for preparing branded tickers and static speaker names offline. A rendered clip contains the wording you exported. If a sponsor changes, edit the project, export a new file and replace the old one in your scene.</p>
 <ol>
 <li>Open Kyron Studio and pick one of the 15 editable designs (Live, News, Breaking, Sports, Glass, Neon and more).</li>
 <li>Paste your headlines, add your logo, set colours and speed.</li>
 <li>Choose the resolution (720p up to 4K) and export <b>WebM</b> or <b>MOV with alpha</b> — or MP4 if you don't need transparency.</li>
 </ol>
 
-<h3>Add the ticker to OBS Studio</h3>
+<h3 id="obs">Add the ticker to OBS Studio</h3>
 <ol>
 <li>In your scene, click <b>+</b> → <b>Media Source</b>.</li>
-<li>Select the exported WebM or MOV file and tick <b>Loop</b>.</li>
-<li>Untick “Restart playback when source becomes active” if you want the ticker to continue across scene switches.</li>
-<li>Drag the source to the bottom of the canvas and lock it.</li>
+<li>Select the sample MOV or your own WebM or MOV file and tick <b>Loop</b>.</li>
+<li>In the Sources list, place the Media Source above the camera.</li>
+<li>Fit the sample to the canvas and lock the source. Check playback after switching scenes.</li>
 </ol>
 
-<h3>Add the ticker to vMix</h3>
+<h3 id="vmix">Add the ticker to vMix</h3>
 <ol>
 <li>Click <b>Add Input</b> → <b>Video</b> and choose the MOV with alpha.</li>
 <li>Open the input settings and enable <b>Loop</b>.</li>
 <li>Put it on an overlay channel (1–4) so it sits above your cameras.</li>
 </ol>
 
+<h3>Check the last sponsor across two loops</h3>
+<p>Use your own finished file for this check. In a rehearsal scene, watch the final sponsor’s full name scroll past, then watch the first name return. Let the sequence repeat until you have seen that transition twice. Check for a cut-off name, a blank flash or an unexpected pause. If a name is clipped, check the export duration and repeat the test at the show resolution and frame rate.</p>
+<section class="card" id="kyron" aria-labelledby="kyron-heading">
+<h2 id="kyron-heading">Make your own ticker in Kyron Studio</h2>
+<p>Prepare a sponsor crawl or a speaker name on Windows or an Apple Silicon Mac. The regular price is $5 USD, paid once.</p>
+<p id="winter-sale-2026" hidden>Winter sale · $3.50 USD until 5 January 2027 at 18:00 UTC.</p>
+<script>if (Date.now() < Date.parse("2027-01-05T18:00:00Z")) document.getElementById("winter-sale-2026").hidden = false;</script>
+<a class="btn p" href="https://srdjankotarlic.itch.io/kyron-studio?utm_source=ticker_guide&amp;utm_medium=referral&amp;utm_campaign=kyron&amp;utm_content=alpha_loop">Buy Kyron Studio on itch.io</a>
+</section>
+
 <h2>Tips that make tickers readable</h2>
 <ul>
 <li>Keep each headline under about 60 characters and separate them with “•” or “|”.</li>
-<li>Slow is better: viewers should read one headline in two to three seconds.</li>
+<li>Read the longest name aloud at normal speed. Slow the crawl if it disappears before you finish.</li>
 <li>Leave the bottom 5% of the frame free for TV safe areas and platform UI.</li>
 <li>Use the same design for the lower thirds, so names and ticker feel like one package.</li>
 </ul>
 
 <h2>FAQ</h2>
 <p><b>Can OBS scroll text without extra software?</b> Yes, with the built-in Scroll filter on a Text source (Option 1).</p>
-<p><b>Which format keeps transparency?</b> WebM with alpha for OBS, MOV with alpha for vMix and editors. MP4 has no transparency.</p>
+<p><b>Which format keeps transparency?</b> WebM with alpha for OBS, MOV with alpha for vMix and editors. Kyron Studio’s H.264 MP4 is opaque.</p>
 <p><b>Does it need internet?</b> No — a rendered ticker is a local file and keeps running if the network drops.</p>
 
-<p><a class="btn p" href="https://srdjankotarlic.itch.io/kyron-studio?utm_source=ticker_guide&amp;utm_medium=referral">Get Kyron Studio on itch.io</a><a class="btn" href="https://srdjankotarlic.github.io/protimer/kyron-studio/">See the full feature list</a></p>
-<p id="winter-sale-2026"><strong>Winter Sale:</strong> <a href="https://srdjankotarlic.itch.io/kyron-studio?utm_source=ticker_guide&amp;utm_medium=referral&amp;utm_campaign=winter_sale_2026">save 30% on Kyron Studio through 5 January</a> or <a href="https://itch.io/s/242110/winter-sale-2026-live-production-tools-games?utm_source=ticker_guide&amp;utm_medium=referral&amp;utm_campaign=winter_sale_2026">browse all discounted tools and games</a>.</p>
-<script>if (Date.now() >= Date.parse("2027-01-05T18:00:00Z")) document.getElementById("winter-sale-2026").hidden = true;</script>
-<p>Running slides at the same event? <a href="https://srdjankotarlic.github.io/stagedeck/">StageDeck</a> is my $3 open-source desk for PowerPoint and PDF on the projector, with presenter notes on a second monitor.</p>
 </main>
-<footer>Written by Srdjan Kotarlic, the developer of the tools mentioned here — so treat my recommendations accordingly. Not affiliated with OBS Project, vMix, Elgato, Blackmagic Design or Resolume. Updated December 2026.</footer></body></html>
+<footer>Written by Srdjan Kotarlic, developer of Kyron Studio. Independent of the OBS Project and vMix. Updated December 2026.</footer></body></html>
