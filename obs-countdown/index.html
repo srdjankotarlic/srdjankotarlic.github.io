@@ -7,7 +7,7 @@
 *{box-sizing:border-box}body{margin:0;background:#0d1420;color:#f4f7ff;font:17px/1.55 system-ui}main{max-width:750px;padding:24px;margin:auto}a{color:#87d8ff}h1,h2{line-height:1.14;letter-spacing:-.035em}h1{font-size:clamp(32px,6vw,52px)}section{background:radial-gradient(ellipse at bottom,#254264,#101b30);border:1px solid #36516e;border-radius:18px;text-align:center;padding:5% 0;margin:22px 0;container-type:inline-size}strong{display:block;letter-spacing:.15em;font-size:4cqw;text-transform:uppercase;white-space:nowrap}output{font:bold 26cqw/1.13 ui-monospace,monospace;letter-spacing:-.06em;text-shadow:0 2px 10px #0009}form{display:flex;gap:12px;flex-wrap:wrap}label{flex:1 1 120px}label:last-child{flex:2 1 220px}input,button{font:inherit;border:1px solid #46607e;border-radius:9px;padding:11px;color:inherit;background:#17263a}input{width:100%}button{cursor:pointer;margin:12px 4px 12px 0}#copy{background:#77efcf;color:#072720;font-weight:700}li{margin-bottom:12px}aside{border-top:1px solid #36516e;margin-top:32px}body.live, .live section{background:transparent}.live main{display:none}.live section{border:0;margin:0;padding:0;position:fixed;inset:0;display:grid;align-content:center;text-shadow:0 2px 8px #000}
 </style>
 <main>
-<a href="/">Srdjan Kotarlic / Live production tools</a>
+<a href="/protimer/">ProTimer · by Srdjan Kotarlic</a>
 <h1>Free OBS countdown overlay</h1>
 <p>Set a break length, preview the ending and copy the link into OBS. Only the label and clock appear on air. No account or tracking.</p>
 <form id="settings" onsubmit="return false">
@@ -27,7 +27,7 @@
 <li>Enable <b>Refresh browser when scene becomes active</b>. Switch away and back in rehearsal. The countdown starts on page load, turns amber for the last ten seconds and holds at 00:00. If you use Studio Mode, check whether Preview starts it early.</li></ol>
 <p>Changes here need a new link in OBS. Your label is part of that link, so keep it public. Internet access is needed when loading the page.</p>
 <aside><h2>Running a conference?</h2>
-<p>For a confidence monitor, multiple timers and phone control, <a href="https://srdjankotarlic.itch.io/protimer">get ProTimer from $1</a>. For clean slides in OBS Studio 30+, <a href="https://srdjankotarlic.itch.io/pptbridge-sk">get PPTBridge SK from $2</a>. Both offer Windows x64 and Apple Silicon Mac installers.</p></aside>
+<p>For a confidence monitor, multiple timers and phone control, <a href="https://srdjankotarlic.itch.io/protimer?utm_source=obs_countdown&amp;utm_medium=referral&amp;utm_campaign=timer_overlay">see ProTimer on itch.io</a>. Available for Windows x64 and Apple silicon Macs.</p></aside>
 </main>
 <script>
 const el=s=>document.querySelector(s), panel=el('section'), clock=el('output'), q=new URLSearchParams(location.hash.slice(1))
