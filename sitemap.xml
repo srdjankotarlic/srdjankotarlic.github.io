@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns:video="http://www.google.com/schemas/sitemap-video/1.1" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://srdjankotarlic.github.io/</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://srdjankotarlic.github.io/guides/news-ticker-obs-vmix/</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://srdjankotarlic.github.io/guides/stream-deck-icons-live-production/</loc><lastmod>2026-12-06</lastmod></url>
@@ -12,4 +12,71 @@
   <url><loc>https://srdjankotarlic.github.io/guides/hybrid-event-av-rehearsal-checklist/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://srdjankotarlic.github.io/guides/obs-powerpoint-speaker-notes/</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://srdjankotarlic.github.io/guides/obs-powerpoint-speaker-notes/id/</loc><lastmod>2026-12-20</lastmod></url>
+  <url>
+    <loc>https://srdjankotarlic.github.io/guides/obs-pdf-sources/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://srdjankotarlic.github.io/guides/obs-pdf-sources/demo.jpg</video:thumbnail_loc>
+      <video:title>How to put a PDF in OBS without streaming your timer | PPTBridge SK</video:title>
+      <video:description>A PDF can feed two separate OBS scenes. Only one belongs on the stream.</video:description>
+      <video:content_loc>https://srdjankotarlic.github.io/guides/obs-pdf-sources/demo.mp4</video:content_loc>
+      <video:duration>15</video:duration>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://srdjankotarlic.github.io/guides/panel-clocks/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://srdjankotarlic.github.io/guides/panel-clocks/demo.jpg</video:thumbnail_loc>
+      <video:title>Which clock should a panelist watch? | ProTimer</video:title>
+      <video:description>Give the chair the whole panel time and the speaker the time for one answer.</video:description>
+      <video:content_loc>https://srdjankotarlic.github.io/guides/panel-clocks/demo.mp4</video:content_loc>
+      <video:duration>13</video:duration>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://srdjankotarlic.github.io/guides/selected-or-live/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://srdjankotarlic.github.io/guides/selected-or-live/demo.jpg</video:thumbnail_loc>
+      <video:title>What blue and red mean on a StageDeck cue | StageDeck</video:title>
+      <video:description>The blue outline marks your selection. The live talk has a red tag.</video:description>
+      <video:content_loc>https://srdjankotarlic.github.io/guides/selected-or-live/demo.mp4</video:content_loc>
+      <video:duration>13</video:duration>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://srdjankotarlic.github.io/guides/webcam-eyeline/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://srdjankotarlic.github.io/guides/webcam-eyeline/demo.jpg</video:thumbnail_loc>
+      <video:title>A ten-second eye contact test for demo videos | PrompterDeck</video:title>
+      <video:description>Record the same ten seconds twice. Change just the position of the script.</video:description>
+      <video:content_loc>https://srdjankotarlic.github.io/guides/webcam-eyeline/demo.mp4</video:content_loc>
+      <video:duration>14</video:duration>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://srdjankotarlic.github.io/guides/ticker-alpha/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://srdjankotarlic.github.io/guides/ticker-alpha/demo.jpg</video:thumbnail_loc>
+      <video:title>Test your ticker export over a bright feed | Kyron Studio</video:title>
+      <video:description>Check the edge of a transparent ticker over color before it goes to air.</video:description>
+      <video:content_loc>https://srdjankotarlic.github.io/guides/ticker-alpha/demo.mp4</video:content_loc>
+      <video:duration>14</video:duration>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://srdjankotarlic.github.io/guides/resolume-layer-test/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://srdjankotarlic.github.io/guides/resolume-layer-test/demo.jpg</video:thumbnail_loc>
+      <video:title>Resolume clip vs column | Prism for Stream Deck</video:title>
+      <video:description>Try a layer test in the browser before you map a Stream Deck for a show.</video:description>
+      <video:content_loc>https://srdjankotarlic.github.io/guides/resolume-layer-test/demo.mp4</video:content_loc>
+      <video:duration>16</video:duration>
+    </video:video>
+  </url>
+  <url><loc>https://srdjankotarlic.github.io/obs-countdown/one-slot/setup/</loc><lastmod>2026-12-21</lastmod></url>
 </urlset>
