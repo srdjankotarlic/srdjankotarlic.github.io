@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="author" content="Srdjan Kotarlic">
+<title>One-slot countdown for OBS · Srdjan Kotarlic</title>
+<!--
+Save this HTML file for offline use. Add an OBS Browser Source, tick Local file,
+choose this file, and set 1200 x 240. To restart, refresh the browser source.
+Changing the defaults below works with Local file too. For a hosted copy,
+append ?message=See+you+soon&seconds=300&every=30&hold=7 or use a # fragment.
+-->
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;background:transparent;overflow:hidden}
+main{width:100%;height:100%;display:grid;place-items:center}
+#output{white-space:pre;color:white;font:800 100px/1.16 "Avenir Next","Segoe UI",Arial,sans-serif;
+font-variant-numeric:tabular-nums;text-shadow:0 .025em .06em #0009,0 .005em .02em #000b;
+-webkit-text-stroke:.006em #0003;transform-origin:center;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}
+</style>
+</head>
+<body>
+<main><span id="output" role="timer">05:00</span></main>
+<script>
+'use strict';
+const defaults = {message: 'Stream starting soon!', seconds: 300, every: 30, hold: 7};
+const query = new URLSearchParams(location.search);
+const hash = new URLSearchParams(location.hash.slice(1));
+function param(key) {return hash.get(key) ?? query.get(key)}
+function number(key,min,max) {
+  const n = param(key);
+  if (!n || !/^[0-9]{1,5}$/.test(n)) return defaults[key];
+  return Math.min(max,Math.max(min,Number(n)));
+}
+const duration=number('seconds',1,35999), interval=number('every',3,3600);
+const hold=Math.min(number('hold',1,60),interval-1);
+const message=Array.from((param('message') || param('title') || '').replace(/[\u0000-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/g,' ').replace(/\s+/g,' ').trim()).slice(0,80).join('') || defaults.message;
+const out=document.getElementById('output');
+const pad=n=>String(n).padStart(2,'0');
+function clock(n) {return (duration>=3600? Math.floor(n/3600)+':':'')+pad(Math.floor(n/60)%60)+':'+pad(n%60)}
+// A single text node changes only at zero opacity. Hidden time is never added back.
+function state(t) {
+  const left=Math.max(0,duration-t);
+  const elapsed=t%interval;
+  const last=t-elapsed;
+  const next=last+interval;
+  const fade=.30;
+  const valid=last>=interval && last+hold+1<=duration;
+  if(valid && elapsed<hold) return [message, Math.min(1,elapsed/fade,(hold-elapsed)/fade),true];
+  let alpha=1;
+  if(valid) alpha=Math.min(alpha,(elapsed-hold)/fade);
+  if(next+hold+1<=duration) alpha=Math.min(alpha,(next-t)/fade);
+  return [clock(Math.ceil(left)),Math.max(0,alpha),false];
+}
+let scale=[];
+function resize(){
+  scale=[duration>=3600?'8:88:88':'88:88',message].map(sample=>{
+    out.style.fontSize='100px';
+    out.textContent=sample;
+    return Math.max(1,100*Math.min(.92*innerWidth/Math.max(1,out.offsetWidth),.88*innerHeight/Math.max(1,out.offsetHeight)));
+  });
+  draw();
+}
+const start=performance.now();
+function draw(){
+  const t=Math.min(duration,(performance.now()-start)/1000);
+  const [text,opacity,showMessage]=state(t);
+  if(out.textContent!==text)out.textContent=text;
+  out.style.fontSize=scale[Number(showMessage)]+'px';
+  out.style.opacity=String(opacity);
+  return t<duration;
+}
+function tick(){
+  if(draw())setTimeout(tick,33);
+}
+addEventListener('resize',resize);
+resize();tick();
+</script>
+</body>
+</html>
