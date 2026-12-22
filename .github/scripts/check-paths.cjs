@@ -62,3 +62,22 @@ for(const [date,sale] of [['2026-12-22T00:00:00Z',true],['2027-01-05T18:00:00Z',
   for (const a of links.filter(a=>a.href.includes('tier_id='))) assert(!a.href.includes('utm_'));
 }
 console.log('OK: old links, anchors, offers, UTM allowlist, sale expiry, canonicals and sitemap');
+
+// The live clock moves after the hidden sales text in the DOM.
+const overlay=read('obs-countdown/index.html').match(/<script>([\s\S]*?)<\/script>/)[1];
+const label={style:{}}, other={style:{}}, output={};
+const panel={style:{},querySelector:s=>s==='strong'?label:output};
+let moved=false;
+vm.runInNewContext(overlay,{
+  URLSearchParams,location:{hash:'#time=30&label=Panel+Q%26A'},
+  document:{
+    querySelector:s=>({'section':panel,'output':output,'strong':moved?other:label})[s],
+    body:{append(node){assert.equal(node,panel);moved=true}}
+  },
+  clearInterval(){},setInterval(){}
+});
+assert(moved);
+assert.equal(label.textContent,'Panel Q&A');
+assert.equal(output.textContent,'00:30');
+assert.equal(other.textContent,undefined);
+console.log('OK: OBS browser source retains its on-air label');

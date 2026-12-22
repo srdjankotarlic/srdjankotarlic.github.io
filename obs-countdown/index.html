@@ -47,7 +47,7 @@ const el=s=>document.querySelector(s), panel=el('section'), clock=el('output'), 
 let interval
 function show(n,label){
  clearInterval(interval)
- const title=el('strong')
+ const title=panel.querySelector('strong')
  title.textContent=label.slice(0,24)
  title.style.fontSize=Math.min(4,78/(title.textContent.length||1))+'cqw'
  function draw(t){
