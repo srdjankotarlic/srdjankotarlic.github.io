@@ -1,21 +1,293 @@
-// Pilot on home only. Empty public website ID disables all network requests.
+// Shared by GitHub Pages. An empty website ID, DNT or GPC disables measurement.
 (() => {
   const id = document.currentScript?.dataset.site;
   const host = 'srdjankotarlic.github.io';
   if (!/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(id || '') ||
-      location.origin !== 'https://' + host || !['/', '/index.html'].includes(location.pathname) ||
+      location.origin !== 'https://' + host ||
       navigator.globalPrivacyControl || ['1','yes'].includes(navigator.doNotTrack) ||
       window.umami || window.umamiConfig) return;
 
-  const ppt = 'PPTBridge SK', timer = 'ProTimer';
-  const routes = new Map([
-    ['https://github.com/sponsors/srdjankotarlic/sponsorships?tier_id=691583', ['buy_sponsors',ppt]],
-    ['https://srdjankotarlic.itch.io/pptbridge-sk', ['buy_itch',ppt]],
-    ['https://github.com/srdjankotarlic/protimer/releases/download/v2.8.2/ProTimer-Setup-2.8.2.exe', ['download_free',timer]],
-    ['https://github.com/srdjankotarlic/protimer/releases/download/v2.8.2/ProTimer-2.8.2-arm64.dmg', ['download_free',timer]],
-    [location.origin + '/pptbridge-sk-obs/#demo', ['watch_demo',ppt]],
-    [location.origin + '/protimer/#demo', ['watch_demo',timer]]
+  // Only published product and guide URLs can become analytics data.
+  const page = location.pathname.replace(/\/index\.html$/, '/');
+  const pages = new Set([
+    "/",
+    "/guides/church-slides-countdown-livestream/",
+    "/guides/hybrid-event-av-rehearsal-checklist/",
+    "/guides/news-ticker-obs-vmix/",
+    "/guides/obs-pdf-sources/",
+    "/guides/obs-powerpoint-speaker-notes/",
+    "/guides/obs-powerpoint-speaker-notes/id/",
+    "/guides/panel-clocks/",
+    "/guides/powerpoint-black-screen-obs/",
+    "/guides/resolume-layer-test/",
+    "/guides/selected-or-live/",
+    "/guides/stream-deck-icons-live-production/",
+    "/guides/ticker-alpha/",
+    "/guides/webcam-eyeline/",
+    "/pptbridge-sk-obs/",
+    "/pptbridge-sk-obs/de/",
+    "/pptbridge-sk-obs/es/",
+    "/pptbridge-sk-obs/fr/",
+    "/pptbridge-sk-obs/guides/",
+    "/pptbridge-sk-obs/guides/church-livestream-powerpoint-obs.html",
+    "/pptbridge-sk-obs/guides/companion-stream-deck-powerpoint-obs.html",
+    "/pptbridge-sk-obs/guides/de/",
+    "/pptbridge-sk-obs/guides/de/companion-stream-deck-powerpoint-obs.html",
+    "/pptbridge-sk-obs/guides/de/obs-powerpoint-plugin.html",
+    "/pptbridge-sk-obs/guides/de/pdf-slides-presenter-view-obs.html",
+    "/pptbridge-sk-obs/guides/de/powerpoint-obs-without-display-capture.html",
+    "/pptbridge-sk-obs/guides/de/powerpoint-presenter-notes-obs.html",
+    "/pptbridge-sk-obs/guides/es/",
+    "/pptbridge-sk-obs/guides/es/companion-stream-deck-powerpoint-obs.html",
+    "/pptbridge-sk-obs/guides/es/obs-powerpoint-plugin.html",
+    "/pptbridge-sk-obs/guides/es/pdf-slides-presenter-view-obs.html",
+    "/pptbridge-sk-obs/guides/es/powerpoint-obs-without-display-capture.html",
+    "/pptbridge-sk-obs/guides/es/powerpoint-presenter-notes-obs.html",
+    "/pptbridge-sk-obs/guides/fr/",
+    "/pptbridge-sk-obs/guides/fr/companion-stream-deck-powerpoint-obs.html",
+    "/pptbridge-sk-obs/guides/fr/obs-powerpoint-plugin.html",
+    "/pptbridge-sk-obs/guides/fr/pdf-slides-presenter-view-obs.html",
+    "/pptbridge-sk-obs/guides/fr/powerpoint-obs-without-display-capture.html",
+    "/pptbridge-sk-obs/guides/fr/powerpoint-presenter-notes-obs.html",
+    "/pptbridge-sk-obs/guides/it/",
+    "/pptbridge-sk-obs/guides/it/companion-stream-deck-powerpoint-obs.html",
+    "/pptbridge-sk-obs/guides/it/obs-powerpoint-plugin.html",
+    "/pptbridge-sk-obs/guides/it/pdf-slides-presenter-view-obs.html",
+    "/pptbridge-sk-obs/guides/it/powerpoint-obs-without-display-capture.html",
+    "/pptbridge-sk-obs/guides/it/powerpoint-presenter-notes-obs.html",
+    "/pptbridge-sk-obs/guides/ja/",
+    "/pptbridge-sk-obs/guides/ja/companion-stream-deck-powerpoint-obs.html",
+    "/pptbridge-sk-obs/guides/ja/obs-powerpoint-plugin.html",
+    "/pptbridge-sk-obs/guides/ja/pdf-slides-presenter-view-obs.html",
+    "/pptbridge-sk-obs/guides/ja/powerpoint-obs-without-display-capture.html",
+    "/pptbridge-sk-obs/guides/ja/powerpoint-presenter-notes-obs.html",
+    "/pptbridge-sk-obs/guides/ko/",
+    "/pptbridge-sk-obs/guides/ko/companion-stream-deck-powerpoint-obs.html",
+    "/pptbridge-sk-obs/guides/ko/obs-powerpoint-plugin.html",
+    "/pptbridge-sk-obs/guides/ko/pdf-slides-presenter-view-obs.html",
+    "/pptbridge-sk-obs/guides/ko/powerpoint-obs-without-display-capture.html",
+    "/pptbridge-sk-obs/guides/ko/powerpoint-presenter-notes-obs.html",
+    "/pptbridge-sk-obs/guides/obs-powerpoint-plugin.html",
+    "/pptbridge-sk-obs/guides/pdf-slides-presenter-view-obs.html",
+    "/pptbridge-sk-obs/guides/powerpoint-obs-without-display-capture.html",
+    "/pptbridge-sk-obs/guides/powerpoint-presenter-notes-obs.html",
+    "/pptbridge-sk-obs/guides/pt-br/",
+    "/pptbridge-sk-obs/guides/pt-br/companion-stream-deck-powerpoint-obs.html",
+    "/pptbridge-sk-obs/guides/pt-br/obs-powerpoint-plugin.html",
+    "/pptbridge-sk-obs/guides/pt-br/pdf-slides-presenter-view-obs.html",
+    "/pptbridge-sk-obs/guides/pt-br/powerpoint-obs-without-display-capture.html",
+    "/pptbridge-sk-obs/guides/pt-br/powerpoint-presenter-notes-obs.html",
+    "/pptbridge-sk-obs/it/",
+    "/pptbridge-sk-obs/ja/",
+    "/pptbridge-sk-obs/ko/",
+    "/pptbridge-sk-obs/pt-br/",
+    "/prompterdeck/",
+    "/prompterdeck/church-teleprompter.html",
+    "/prompterdeck/obs-teleprompter.html",
+    "/prompterdeck/powerpoint-speaker-notes.html",
+    "/prompterdeck/skip-a-paragraph.html",
+    "/prompterdeck/teleprompter-for-mac.html",
+    "/prompterdeck/teleprompter-for-pc.html",
+    "/prompterdeck/teleprompter-for-zoom.html",
+    "/protimer-for-obs/",
+    "/protimer/",
+    "/protimer/companion-stage-timer/",
+    "/protimer/companion-stage-timer/de/",
+    "/protimer/companion-stage-timer/es/",
+    "/protimer/companion-stage-timer/fr/",
+    "/protimer/companion-stage-timer/it/",
+    "/protimer/companion-stage-timer/ja/",
+    "/protimer/companion-stage-timer/ko/",
+    "/protimer/companion-stage-timer/pt-br/",
+    "/protimer/de/",
+    "/protimer/es/",
+    "/protimer/fr/",
+    "/protimer/free-stage-timer/",
+    "/protimer/free-stage-timer/de/",
+    "/protimer/free-stage-timer/es/",
+    "/protimer/free-stage-timer/fr/",
+    "/protimer/free-stage-timer/it/",
+    "/protimer/free-stage-timer/ja/",
+    "/protimer/free-stage-timer/ko/",
+    "/protimer/free-stage-timer/pt-br/",
+    "/protimer/guides/",
+    "/protimer/guides/bitfocus-companion-stage-timer.html",
+    "/protimer/guides/church-countdown-timer.html",
+    "/protimer/guides/conference-stage-timer-setup.html",
+    "/protimer/guides/confidence-monitor-software.html",
+    "/protimer/guides/de/",
+    "/protimer/guides/de/bitfocus-companion-stage-timer.html",
+    "/protimer/guides/de/conference-stage-timer-setup.html",
+    "/protimer/guides/de/obs-countdown-timer-phone-remote.html",
+    "/protimer/guides/de/warning-colors-overtime-speaker-messages.html",
+    "/protimer/guides/es/",
+    "/protimer/guides/es/bitfocus-companion-stage-timer.html",
+    "/protimer/guides/es/conference-stage-timer-setup.html",
+    "/protimer/guides/es/obs-countdown-timer-phone-remote.html",
+    "/protimer/guides/es/warning-colors-overtime-speaker-messages.html",
+    "/protimer/guides/fr/",
+    "/protimer/guides/fr/bitfocus-companion-stage-timer.html",
+    "/protimer/guides/fr/conference-stage-timer-setup.html",
+    "/protimer/guides/fr/obs-countdown-timer-phone-remote.html",
+    "/protimer/guides/fr/warning-colors-overtime-speaker-messages.html",
+    "/protimer/guides/hide-obs-timer-without-black-screen.html",
+    "/protimer/guides/it/",
+    "/protimer/guides/it/bitfocus-companion-stage-timer.html",
+    "/protimer/guides/it/conference-stage-timer-setup.html",
+    "/protimer/guides/it/obs-countdown-timer-phone-remote.html",
+    "/protimer/guides/it/warning-colors-overtime-speaker-messages.html",
+    "/protimer/guides/ja/",
+    "/protimer/guides/ja/bitfocus-companion-stage-timer.html",
+    "/protimer/guides/ja/conference-stage-timer-setup.html",
+    "/protimer/guides/ja/obs-countdown-timer-phone-remote.html",
+    "/protimer/guides/ja/warning-colors-overtime-speaker-messages.html",
+    "/protimer/guides/ko/",
+    "/protimer/guides/ko/bitfocus-companion-stage-timer.html",
+    "/protimer/guides/ko/conference-stage-timer-setup.html",
+    "/protimer/guides/ko/obs-countdown-timer-phone-remote.html",
+    "/protimer/guides/ko/warning-colors-overtime-speaker-messages.html",
+    "/protimer/guides/obs-countdown-timer-phone-remote.html",
+    "/protimer/guides/obs-lower-thirds.html",
+    "/protimer/guides/presentation-timer.html",
+    "/protimer/guides/pt-br/",
+    "/protimer/guides/pt-br/bitfocus-companion-stage-timer.html",
+    "/protimer/guides/pt-br/conference-stage-timer-setup.html",
+    "/protimer/guides/pt-br/obs-countdown-timer-phone-remote.html",
+    "/protimer/guides/pt-br/warning-colors-overtime-speaker-messages.html",
+    "/protimer/guides/warning-colors-overtime-speaker-messages.html",
+    "/protimer/it/",
+    "/protimer/ja/",
+    "/protimer/ko/",
+    "/protimer/kyron-studio/",
+    "/protimer/kyron-studio/de/",
+    "/protimer/kyron-studio/es/",
+    "/protimer/kyron-studio/fr/",
+    "/protimer/kyron-studio/it/",
+    "/protimer/kyron-studio/ja/",
+    "/protimer/kyron-studio/ko/",
+    "/protimer/kyron-studio/pt-br/",
+    "/protimer/kyron-studio/sr/",
+    "/protimer/obs-stage-timer/",
+    "/protimer/obs-stage-timer/de/",
+    "/protimer/obs-stage-timer/es/",
+    "/protimer/obs-stage-timer/fr/",
+    "/protimer/obs-stage-timer/it/",
+    "/protimer/obs-stage-timer/ja/",
+    "/protimer/obs-stage-timer/ko/",
+    "/protimer/obs-stage-timer/pt-br/",
+    "/protimer/press/",
+    "/protimer/pt-br/",
+    "/protimer/watch/",
+    "/stagedeck/",
+    "/stagedeck/guides/church-presentation-software-powerpoint.html",
+    "/stagedeck/guides/conference-presentation-playback.html",
+    "/stagedeck/guides/pdf-fullscreen-projector.html",
+    "/stagedeck/guides/powerpoint-presenter-view-second-monitor.html",
+    "/stagedeck/guides/presenter-view-on-wrong-screen.html",
+    "/stagedeck/guides/propresenter-alternative-powerpoint.html",
+    "/stagedeck/guides/stagedeck-user-guide.html",
+    "/stagedeck/guides/stream-deck-xl-powerpoint.html",
+    "/stagedeck/guides/switch-between-powerpoint-presentations.html",
+    "/stagedeck/handover/",
+    "/stagedeck/run-of-show/",
+    "/stream-deck-mega-pack/",
+    "/stream-deck-mega-pack/atem/",
+    "/stream-deck-mega-pack/christmas/",
+    "/stream-deck-mega-pack/davinci-resolve/",
+    "/stream-deck-mega-pack/davinci-resolve/frame-check/",
+    "/stream-deck-mega-pack/davinci-resolve/frame-check/de.html",
+    "/stream-deck-mega-pack/obs/",
+    "/stream-deck-mega-pack/productivity/",
+    "/stream-deck-mega-pack/resolume/",
+    "/stream-deck-mega-pack/vmix/"
   ]);
+  if (!pages.has(page)) return;
+  const routes = {
+    "buy_itch": {
+      "/kyron-studio": "Kyron Studio",
+      "/pptbridge-sk": "PPTBridge SK",
+      "/prompterdeck/purchase": "PrompterDeck",
+      "/protimer-for-obs": "ProTimer for OBS",
+      "/stagedeck": "StageDeck",
+      "/stagedeck/purchase": "StageDeck",
+      "/stream-deck-plugin-pack": "Stream Deck Mega Pack"
+    },
+    "buy_sponsors": {
+      "/sponsors/srdjankotarlic/sponsorships?tier_id=691583": "PPTBridge SK",
+      "/sponsors/srdjankotarlic/sponsorships?tier_id=696401": "Stream Deck Mega Pack",
+      "/sponsors/srdjankotarlic/sponsorships?tier_id=697312": "Kyron Studio",
+      "/sponsors/srdjankotarlic/sponsorships?tier_id=700554": "StageDeck",
+      "/sponsors/srdjankotarlic/sponsorships?tier_id=700555": "PrompterDeck",
+      "/sponsors/srdjankotarlic/sponsorships?tier_id=700558": "ProTimer for OBS"
+    },
+    "download_free": {
+      "/srdjankotarlic/prompterdeck/releases/download/free-v1.4.0/PrompterDeck-Free-Mac-universal.dmg": "PrompterDeck",
+      "/srdjankotarlic/prompterdeck/releases/download/free-v1.4.0/PrompterDeck-Free-Windows-x64.exe": "PrompterDeck",
+      "/srdjankotarlic/protimer/releases/download/v2.8.2/ProTimer-2.8.2-arm64.dmg": "ProTimer",
+      "/srdjankotarlic/protimer/releases/download/v2.8.2/ProTimer-2.8.2-portable.exe": "ProTimer",
+      "/srdjankotarlic/protimer/releases/download/v2.8.2/ProTimer-Setup-2.8.2.exe": "ProTimer",
+      "/srdjankotarlic/stagedeck/releases/download/v0.7.0/StageDeck-Free-Mac-universal.dmg": "StageDeck",
+      "/srdjankotarlic/stagedeck/releases/download/v0.7.0/StageDeck-Free-Windows-x64.exe": "StageDeck",
+      "/srdjankotarlic/stream-deck-mega-pack/releases/download/free-v1.0/peach-cut-lite-0.2.2.zip": "Stream Deck Mega Pack",
+      "/srdjankotarlic/stream-deck-mega-pack/releases/download/free-v1.0/prism-resolume-lite-0.2.2.zip": "Stream Deck Mega Pack"
+    },
+    "video_play": {
+      "/guides/obs-pdf-sources/demo.mp4": "PPTBridge SK",
+      "/guides/panel-clocks/demo.mp4": "ProTimer",
+      "/guides/resolume-layer-test/demo.mp4": "Stream Deck Mega Pack",
+      "/guides/selected-or-live/demo.mp4": "StageDeck",
+      "/guides/ticker-alpha/demo.mp4": "Kyron Studio",
+      "/guides/webcam-eyeline/demo.mp4": "PrompterDeck",
+      "/pptbridge-rehearsal.mp4": "PPTBridge SK",
+      "/pptbridge-sk-obs/assets/pptbridge-demo-short.mp4": "PPTBridge SK",
+      "/prompterdeck/video/prompterdeck-promo.mp4": "PrompterDeck",
+      "/prompterdeck/video/skip-a-paragraph.mp4": "PrompterDeck",
+      "/protimer-for-obs/assets/protimer-for-obs.mp4": "ProTimer for OBS",
+      "/protimer/demo.mp4": "ProTimer",
+      "/protimer/kyron-studio/demo/kyron-ticker-demo.mp4": "Kyron Studio",
+      "/protimer/live-panel.mp4": "ProTimer",
+      "/stagedeck/handover/StageDeck-handover.mp4": "StageDeck",
+      "/stagedeck/media/stagedeck-demo.mp4": "StageDeck",
+      "/stream-deck-mega-pack/davinci-resolve/frame-check/one-frame-check.mp4": "Stream Deck Mega Pack"
+    },
+    "watch_demo": {
+      "/pptbridge-sk-obs/#demo": "PPTBridge SK",
+      "/pptbridge-sk-obs/assets/pptbridge-demo-full.mp4": "PPTBridge SK",
+      "/pptbridge-sk-obs/assets/pptbridge-demo-short.mp4": "PPTBridge SK",
+      "/pptbridge-sk-obs/de/#demo": "PPTBridge SK",
+      "/pptbridge-sk-obs/es/#demo": "PPTBridge SK",
+      "/pptbridge-sk-obs/fr/#demo": "PPTBridge SK",
+      "/pptbridge-sk-obs/guides/de/obs-powerpoint-plugin.html#demo": "PPTBridge SK",
+      "/pptbridge-sk-obs/guides/es/obs-powerpoint-plugin.html#demo": "PPTBridge SK",
+      "/pptbridge-sk-obs/guides/fr/obs-powerpoint-plugin.html#demo": "PPTBridge SK",
+      "/pptbridge-sk-obs/guides/it/obs-powerpoint-plugin.html#demo": "PPTBridge SK",
+      "/pptbridge-sk-obs/guides/ja/obs-powerpoint-plugin.html#demo": "PPTBridge SK",
+      "/pptbridge-sk-obs/guides/ko/obs-powerpoint-plugin.html#demo": "PPTBridge SK",
+      "/pptbridge-sk-obs/guides/obs-powerpoint-plugin.html#demo": "PPTBridge SK",
+      "/pptbridge-sk-obs/guides/pt-br/obs-powerpoint-plugin.html#demo": "PPTBridge SK",
+      "/pptbridge-sk-obs/it/#demo": "PPTBridge SK",
+      "/pptbridge-sk-obs/ja/#demo": "PPTBridge SK",
+      "/pptbridge-sk-obs/ko/#demo": "PPTBridge SK",
+      "/pptbridge-sk-obs/pt-br/#demo": "PPTBridge SK",
+      "/prompterdeck/#demo": "PrompterDeck",
+      "/prompterdeck/skip-a-paragraph.html": "PrompterDeck",
+      "/prompterdeck/video/prompterdeck-promo.mp4": "PrompterDeck",
+      "/prompterdeck/video/skip-a-paragraph.mp4": "PrompterDeck",
+      "/protimer-for-obs/#film": "ProTimer for OBS",
+      "/protimer/#demo": "ProTimer",
+      "/protimer/demo.mp4": "ProTimer",
+      "/protimer/watch/": "ProTimer",
+      "/stagedeck/#demo": "StageDeck",
+      "/stagedeck/handover/#demo": "StageDeck"
+    }
+  };
+  const events = new Map([
+    ['buy_sponsors', routes.buy_sponsors],
+    ['buy_itch', routes.buy_itch],
+    ['download_free', routes.download_free],
+    ['watch_demo', { ...routes.watch_demo, ...routes.video_play }]
+  ]);
+  const valid = (name, product) => events.has(name) && Object.values(events.get(name)).includes(product);
   // Keep only a known source domain. Never forward query values, fragments or titles.
   let referrer = '';
   try {
@@ -24,14 +296,13 @@
       .find(s => domain === s || domain.endsWith('.' + s));
     if (source) referrer = 'https://' + source + '/';
   } catch { /* direct visit */ }
-  const page = '/';
   window.umamiConfig = {
     beforeSend(type, p) {
       if (type !== 'event' || p.website !== id) return false;
       const safe = { website:id, hostname:host, url:page, referrer };
       if (!p.name) return safe;
       const product = p.data?.product;
-      if (![...routes.values()].some(([n, item]) => n === p.name && item === product)) return false;
+      if (!valid(p.name, product)) return false;
       return { ...safe, name:p.name, data:{ product, page } };
     }
   };
@@ -44,15 +315,42 @@
   script.onload = () => {
     if (!window.umami?.track) return;
     window.umami.track();
-    function activate(e) {
-      if (e.defaultPrevented || (e.type === 'auxclick' ? e.button !== 1 : e.button !== 0)) return;
-      const a = e.target.closest?.('a[href]');
-      if (!a || !a.closest('#tools')) return;
-      const u = new URL(a.href);
-      const key = u.origin + u.pathname + (u.pathname.startsWith('/sponsors/') ? u.search : u.hash);
-      const action = routes.get(key);
-      if (action) window.umami.track(action[0], {product:action[1],page});
+    const demos = new Set();
+    function send(name, product) {
+      if (!valid(name, product)) return;
+      // A demo link and subsequent playback on the same page are one action.
+      if (name === 'watch_demo') {
+        if (demos.has(product)) return;
+        demos.add(product);
+      }
+      window.umami.track(name, { product, page });
     }
+    function activate(e) {
+      if (e.type === 'auxclick' ? e.button !== 1 : e.button !== 0) return;
+      const a = e.target.closest?.('a[href]');
+      if (!a) return;
+      // The OBS player handles #watch itself and cancels the hash navigation.
+      if (e.defaultPrevented && !(page === '/protimer-for-obs/' && a.id === 'watch')) return;
+      const u = new URL(a.href);
+      const path = u.pathname;
+      if (u.origin === 'https://github.com') {
+        if (path.startsWith('/sponsors/')) send('buy_sponsors', routes.buy_sponsors[path + u.search]);
+        else send('download_free', routes.download_free[path]);
+      } else if (u.origin === 'https://srdjankotarlic.itch.io') {
+        if (path === '/stagedeck' && page !== '/stagedeck/handover/') return;
+        send('buy_itch', routes.buy_itch[path]);
+      } else if (u.origin === location.origin && !a.hasAttribute('download')) {
+        send('watch_demo', routes.watch_demo[path + u.hash]);
+      }
+    }
+    function startVideo(e) {
+      const player = e.target;
+      if (!(player instanceof HTMLVideoElement) || player.autoplay || !player.currentSrc) return;
+      if (navigator.userActivation && !navigator.userActivation.hasBeenActive) return;
+      const u = new URL(player.currentSrc);
+      if (u.origin === location.origin) send('watch_demo', routes.video_play[u.pathname]);
+    }
+    document.addEventListener('play', startVideo, { capture:true, passive:true });
     document.addEventListener('click', activate, {passive:true});
     document.addEventListener('auxclick', activate, {passive:true});
   };
