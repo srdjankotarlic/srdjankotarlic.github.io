@@ -1,5 +1,35 @@
 // Shared by GitHub Pages. An empty website ID, DNT or GPC disables measurement.
 (() => {
+  // Explicit browser opt-out. Never report visits to this control.
+  if (location.hash === '#sk-analytics' && location.pathname === '/') {
+    const panel = document.createElement('dialog');
+    const label = document.createElement('p');
+    const button = document.createElement('button');
+    panel.append(label, button);
+    document.body.append(panel);
+    function render() {
+      try {
+        const off = localStorage.getItem('umami.disabled') === '1';
+        label.textContent = off ? 'Analytics excluded in this browser' : 'Browser analytics preferences';
+        button.textContent = off ? 'Undo exclusion' : 'Exclude this browser';
+        button.onclick = () => {
+          try {
+            if (off) localStorage.removeItem('umami.disabled');
+            else localStorage.setItem('umami.disabled','1');
+            render();
+          } catch { label.textContent = 'Storage unavailable'; }
+        };
+      } catch { label.textContent = 'Storage unavailable'; }
+    }
+    render();
+    panel.showModal();
+    return;
+  }
+  const excluded = () => {
+    try { return window.localStorage?.getItem('umami.disabled') === '1'; }
+    catch { return true; }
+  };
+  if (excluded()) return;
   const id = document.currentScript?.dataset.site;
   const host = 'srdjankotarlic.github.io';
   if (!/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(id || '') ||
@@ -208,6 +238,7 @@
       "/pptbridge-sk": "PPTBridge SK",
       "/prompterdeck/purchase": "PrompterDeck",
       "/protimer-for-obs": "ProTimer for OBS",
+      "/protimer": "ProTimer",
       "/stagedeck": "StageDeck",
       "/stagedeck/purchase": "StageDeck",
       "/stream-deck-plugin-pack": "Stream Deck Mega Pack"
@@ -288,22 +319,43 @@
     ['watch_demo', { ...routes.watch_demo, ...routes.video_play }]
   ]);
   const valid = (name, product) => events.has(name) && Object.values(events.get(name)).includes(product);
-  // Keep only a known source domain. Never forward query values, fragments or titles.
-  let referrer = '';
+  // Only enumerated campaign labels, never arbitrary URLs or identifiers.
+  const domains = ['bing.com','google.com','google.de','google.co.uk','google.ca','google.com.au',
+    'reddit.com','github.com','youtube.com','facebook.com','duckduckgo.com','instagram.com',
+    'broadcastingworld.com','broadcastingworld.net','obsproject.com','chatgpt.com','claude.ai',
+    'perplexity.ai','gemini.google.com','tiktok.com','t.co','x.com','itch.io','gumroad.com'];
+  let referrer = '', channel = 'unknown';
   try {
     const domain = new URL(document.referrer).hostname;
-    const source = ['bing.com','google.com','reddit.com','github.com','youtube.com','facebook.com','duckduckgo.com']
-      .find(s => domain === s || domain.endsWith('.' + s));
-    if (source) referrer = 'https://' + source + '/';
-  } catch { /* direct visit */ }
+    const source = domains.sort((a,b) => b.length-a.length).find(s => domain === s || domain.endsWith('.'+s));
+    if (source) { referrer = 'https://' + source + '/'; channel = source; }
+    if (domain === host) channel = 'internal';
+  } catch { /* referrer not available */ }
+  const query = new URL(location.href).searchParams;
+  const allowed = {
+    utm_source:'google bing reddit github github_pages youtube meta fb ig instagram facebook broadcastingworld obsproject chatgpt claude perplexity tiktok softpedia filehorse uptodown macupdate majorgeeks',
+    utm_medium:'referral social paid_social organic cpc video forum community directory',
+    utm_campaign:'pptbridge pptbridge-sk protimer protimer-for-obs kyron-studio stream-deck-mega-pack stagedeck prompterdeck stagedeck_meta_5d_01 prompterdeck_meta_5d_01'
+  };
+  const tags = [];
+  const data = {};
+  for (const [key, list] of Object.entries(allowed)) {
+    const value = query.get(key)?.toLowerCase();
+    if (list.split(' ').includes(value)) {
+      tags.push(key+'='+value);
+      data[key] = value;
+    }
+  }
+  const url = page + (tags.length ? '?' + tags.join('&') : '');
+  data.channel = data.utm_source || channel;
   window.umamiConfig = {
     beforeSend(type, p) {
-      if (type !== 'event' || p.website !== id) return false;
-      const safe = { website:id, hostname:host, url:page, referrer };
+      if (excluded() || type !== 'event' || p.website !== id) return false;
+      const safe = { website:id, hostname:host, url, referrer };
       if (!p.name) return safe;
       const product = p.data?.product;
       if (!valid(p.name, product)) return false;
-      return { ...safe, name:p.name, data:{ product, page } };
+      return { ...safe, name:p.name, data:{ product, page, ...data } };
     }
   };
   const script = document.createElement('script');
