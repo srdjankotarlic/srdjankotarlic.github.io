@@ -24,14 +24,16 @@ for (const [hash,expected] of Object.entries({
 }
 const offers = {
   'pptbridge-sk':['691583','2','/pptbridge-sk-obs/',['obs-pdf-sources','powerpoint-black-screen-obs','obs-powerpoint-speaker-notes','obs-powerpoint-speaker-notes/id']],
-  protimer:['692198','1','/protimer/',['panel-clocks','../obs-countdown']]
+  protimer:[null,null,'/protimer/',['panel-clocks','../obs-countdown']]
 };
 const sitemap=read('sitemap.xml');
 for (const [product,[tier,price,official,topics]] of Object.entries(offers)) {
   const card=home.split('<article id="'+product+'">')[1].split('</article>')[0];
   assert(card.includes('href="'+official+'"'));
-  assert(card.includes('GitHub Sponsors · $'+price+' once'));
-  assert(card.includes('Instant download after payment'));
+  if (price) {
+    assert(card.includes('GitHub Sponsors · $'+price+' once'));
+    assert(card.includes('Instant download after payment'));
+  } else assert(!/\$\d|after payment/.test(card),product+' is free');
   for (const page of ['',...topics,'hybrid-event-av-rehearsal-checklist','church-slides-countdown-livestream']) {
     const url=page?new URL('/guides/'+page+'/',origin):new URL('/',origin);
     const html=page?read(url.pathname+'index.html'):card;
@@ -39,9 +41,10 @@ for (const [product,[tier,price,official,topics]] of Object.entries(offers)) {
     assert(sitemap.includes('<loc>'+url.href+'</loc>'),url.href);
     assert(doc.includes('rel="canonical" href="'+url.href+'"'));
     assert(doc.includes('src="/checkout.js"'));
-    const idx=['https://github.com/sponsors/srdjankotarlic/sponsorships?tier_id='+tier,'https://srdjankotarlic.itch.io/'+product,'https://kotagimna.gumroad.com/l/'+product].map(u=>html.indexOf('href="'+u));
+    const first=tier?'https://github.com/sponsors/srdjankotarlic/sponsorships?tier_id='+tier:'https://github.com/srdjankotarlic/protimer/releases/download/';
+    const idx=[first,'https://srdjankotarlic.itch.io/'+product,'https://kotagimna.gumroad.com/l/'+product].map(u=>html.indexOf('href="'+u));
     assert(idx[0]>=0 && idx[1]>idx[0] && idx[2]>idx[1],product+' '+url.href);
-    assert(!/tier_id=(?:696402|692106)/.test(html));
+    assert(!/tier_id=(?:696402|692106|692198)/.test(html));
   }
 }
 const checkout=read('checkout.js');
@@ -57,7 +60,7 @@ for(const [date,sale] of [['2026-12-22T00:00:00Z',true],['2027-01-05T18:00:00Z',
     const u=new URL(a.href);
     assert.equal(u.searchParams.get('utm_campaign'),'slides and timers');
     assert(!u.searchParams.has('other'));
-    assert.equal(a.price,sale?[' · $1.40',' · $0.70'][i]:undefined);
+    assert.equal(a.price,sale?[' · $1.40',undefined][i]:undefined);
   }
   for (const a of links.filter(a=>a.href.includes('tier_id='))) assert(!a.href.includes('utm_'));
 }
