@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Free OBS Countdown Overlay | Transparent Browser Source</title>
 <meta name="description" content="Build a transparent OBS countdown for a stream intro or conference break. Preview the final seconds and copy a Browser Source URL. No sign-up.">
 <link rel="canonical" href="https://srdjankotarlic.github.io/obs-countdown/">
@@ -8,7 +8,11 @@
 *{box-sizing:border-box}body{margin:0;background:#0d1420;color:#f4f7ff;font:17px/1.55 system-ui}main{max-width:750px;padding:24px;margin:auto}a{color:#87d8ff}h1,h2{line-height:1.14;letter-spacing:-.035em}h1{font-size:clamp(32px,6vw,52px)}section{background:radial-gradient(ellipse at bottom,#254264,#101b30);border:1px solid #36516e;border-radius:18px;text-align:center;padding:5% 0;margin:22px 0;container-type:inline-size}strong{display:block;letter-spacing:.15em;font-size:4cqw;text-transform:uppercase;white-space:nowrap}output{font:bold 26cqw/1.13 ui-monospace,monospace;letter-spacing:-.06em;text-shadow:0 2px 10px #0009}form{display:flex;gap:12px;flex-wrap:wrap}label{flex:1 1 120px}label:last-child{flex:2 1 220px}input,button{font:inherit;border:1px solid #46607e;border-radius:9px;padding:11px;color:inherit;background:#17263a}input{width:100%}button{cursor:pointer;margin:12px 4px 12px 0}#copy{background:#77efcf;color:#072720;font-weight:700}li{margin-bottom:12px}aside{border-top:1px solid #36516e;margin-top:32px}body.live, .live section{background:transparent}.live main{display:none}.live section{border:0;margin:0;padding:0;position:fixed;inset:0;display:grid;align-content:center;text-shadow:0 2px 8px #000}
 
 main{max-width:890px;padding:30px 5%}.mast{display:flex;align-items:center;gap:12px;color:#d0def1;text-decoration:none;font-size:15px;font-weight:600}.mast img{border-radius:10px;outline:1px solid #3d5166}h1{margin:20px 0 6px}h1+p{color:#b6c7d9;max-width:58ch;margin:0 0 18px}.quick{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:16px}.quick button{font-size:14px;font-weight:600;border-radius:18px;background:transparent;margin:0;padding:5px 12px}.quick button:hover,button:hover{border-color:#77efcf}label{font-size:14px;color:#b6c7d9}label input{display:block;margin-top:5px;color:white;font-size:18px;font-weight:600}#url{font:14px ui-monospace,monospace;color:#abc4e6}#copy{margin-top:0}#msg{color:#77efcf}section{margin:18px 0 8px}aside{padding-bottom:26px}
+.installer-options{margin:1em 0;line-height:1.6;overflow-wrap:anywhere}
+.installer-options strong{display:inline;font:inherit;font-weight:650;letter-spacing:normal;text-transform:none;white-space:normal}
 </style>
+<script defer src="/checkout.js"></script>
+</head><body>
 <main>
 <a class="mast" href="/protimer/"><img src="clock.svg" alt="" width="36" height="36">ProTimer · by Srdjan Kotarlic</a>
 <h1>Free OBS countdown overlay</h1>
@@ -31,7 +35,12 @@ main{max-width:890px;padding:30px 5%}.mast{display:flex;align-items:center;gap:1
 <li>Enable <b>Refresh browser when scene becomes active</b>. Switch away and back in rehearsal. The countdown starts on page load, turns amber for the last ten seconds and holds at 00:00. If you use Studio Mode, check whether Preview starts it early.</li></ol>
 <p>Changes here need a new link in OBS. Your label is part of that link, so keep it public. Internet access is needed when loading the page.</p>
 <aside><h2>Running a conference?</h2>
-<p>For a confidence monitor, multiple timers and phone control, <a href="/protimer/">see ProTimer and download options</a>. Available for Windows x64 and Apple silicon Macs.</p></aside>
+<p>For a confidence monitor, multiple timers and phone control, <a href="/protimer/">see ProTimer and download options</a>. Available for Windows x64 and Apple silicon Macs.</p><div class="installer-options">
+<strong>ProTimer standalone installers</strong> · <a href="/guides/panel-clocks/">See two clocks for a panel</a><br>
+<a href="https://github.com/sponsors/srdjankotarlic/sponsorships?tier_id=692198">GitHub Sponsors · $1 once</a> · Personal GitHub account required. The invitation may take time.<br>
+<a href="https://srdjankotarlic.itch.io/protimer?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=protimer&amp;utm_content=obs_countdown"><strong>itch.io · Instant download after payment</strong></a> · <a href="https://kotagimna.gumroad.com/l/protimer">Gumroad</a>
+</div>
+</aside>
 </main>
 <script>
 const el=s=>document.querySelector(s), panel=el('section'), clock=el('output'), q=new URLSearchParams(location.hash.slice(1))

@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns:video="http://www.google.com/schemas/sitemap-video/1.1" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://srdjankotarlic.github.io/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://srdjankotarlic.github.io/</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://srdjankotarlic.github.io/protimer-for-obs/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://srdjankotarlic.github.io/guides/news-ticker-obs-vmix/</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://srdjankotarlic.github.io/guides/stream-deck-icons-live-production/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://srdjankotarlic.github.io/stream-deck-mega-pack/</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://srdjankotarlic.github.io/protimer/kyron-studio/</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://srdjankotarlic.github.io/protimer/kyron-studio/sr/</loc><lastmod>2026-12-06</lastmod></url>
-  <url><loc>https://srdjankotarlic.github.io/guides/church-slides-countdown-livestream/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://srdjankotarlic.github.io/obs-countdown/</loc><lastmod>2026-12-20</lastmod></url>
-  <url><loc>https://srdjankotarlic.github.io/guides/powerpoint-black-screen-obs/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://srdjankotarlic.github.io/guides/hybrid-event-av-rehearsal-checklist/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://srdjankotarlic.github.io/guides/obs-powerpoint-speaker-notes/</loc><lastmod>2026-12-20</lastmod></url>
-  <url><loc>https://srdjankotarlic.github.io/guides/obs-powerpoint-speaker-notes/id/</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://srdjankotarlic.github.io/guides/church-slides-countdown-livestream/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://srdjankotarlic.github.io/obs-countdown/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://srdjankotarlic.github.io/guides/powerpoint-black-screen-obs/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://srdjankotarlic.github.io/guides/hybrid-event-av-rehearsal-checklist/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://srdjankotarlic.github.io/guides/obs-powerpoint-speaker-notes/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://srdjankotarlic.github.io/guides/obs-powerpoint-speaker-notes/id/</loc><lastmod>2026-12-22</lastmod></url>
   <url>
     <loc>https://srdjankotarlic.github.io/guides/obs-pdf-sources/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <video:video>
       <video:thumbnail_loc>https://srdjankotarlic.github.io/guides/obs-pdf-sources/demo.jpg</video:thumbnail_loc>
       <video:title>How to put a PDF in OBS without streaming your timer | PPTBridge SK</video:title>
@@ -26,7 +26,7 @@
   </url>
   <url>
     <loc>https://srdjankotarlic.github.io/guides/panel-clocks/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <video:video>
       <video:thumbnail_loc>https://srdjankotarlic.github.io/guides/panel-clocks/demo.jpg</video:thumbnail_loc>
       <video:title>Which clock should a panelist watch? | ProTimer</video:title>

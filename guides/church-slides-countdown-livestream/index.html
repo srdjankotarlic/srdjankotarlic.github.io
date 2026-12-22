@@ -15,6 +15,8 @@
 {"@type":"Question","name":"How do I put PowerPoint slides into a church livestream in OBS?","acceptedAnswer":{"@type":"Answer","text":"Display Capture works, but it can leak the desktop, notifications and PowerPoint windows into the stream. A presentation source plugin such as PPTBridge SK puts PDF and PowerPoint slides into OBS as a clean source, while the operator sees the current and next slide."}},
 {"@type":"Question","name":"Can a volunteer run slides, timer and stream from one Stream Deck?","acceptedAnswer":{"@type":"Answer","text":"Yes. StageDeck and ProTimer include ready Stream Deck XL profiles, and OBS has native Stream Deck support. Label keys with plain words such as SERMON, COUNTDOWN and LIVE so a new volunteer can run the service without training on every program."}}]}
 </script>
+<style>.installer-options{font-size:1rem;line-height:1.65;margin:1em 0 1.6em;padding:.6em 1em;border-left:3px solid currentColor;overflow-wrap:anywhere}.installer-options a{text-underline-offset:3px;text-decoration:underline}@media(max-width:520px){table{table-layout:fixed;width:100%}td,th{font-size:.89rem;padding:8px 5px;overflow-wrap:anywhere;hyphens:auto}}</style>
+<script defer src="/checkout.js"></script>
 </head><body>
 <header><nav><a href="/">Home</a><a href="/guides/church-slides-countdown-livestream/">Church setup</a><a href="/guides/news-ticker-obs-vmix/">Ticker guide</a><a href="/guides/stream-deck-icons-live-production/">Stream Deck icons</a><a href="https://github.com/srdjankotarlic">GitHub</a></nav></header>
 <main>
@@ -50,10 +52,20 @@
 <p><a href="https://srdjankotarlic.github.io/protimer/">ProTimer</a> (my desktop app, $1 once, not to be confused with other timers of the same name) runs up to three timers at once. You decide what each display shows: the countdown on the projector, the sermon timer on the stage monitor, and the same countdown as an OBS overlay for the livestream. You can add or remove 1, 5 or 10 minutes without stopping the timer, and send a short message to the speaker. It runs on Windows 10/11 x64 and Apple Silicon Macs.</p>
 <p>Setup tips: <a href="https://srdjankotarlic.github.io/protimer/guides/warning-colors-overtime-speaker-messages.html">warning colors, overtime and speaker messages</a>.</p>
 
+<div class="installer-options">
+<strong>ProTimer standalone installers</strong> · <a href="/guides/panel-clocks/">See two clocks for a panel</a><br>
+<a href="https://github.com/sponsors/srdjankotarlic/sponsorships?tier_id=692198">GitHub Sponsors · $1 once</a> · Personal GitHub account required. The invitation may take time.<br>
+<a href="https://srdjankotarlic.itch.io/protimer?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=protimer&amp;utm_content=church"><strong>itch.io · Instant download after payment</strong></a> · <a href="https://kotagimna.gumroad.com/l/protimer">Gumroad</a>
+</div>
 <h2>3. Clean slides in the livestream</h2>
 <p>Many churches put the projector picture into OBS with Display Capture. It works, but the stream can show the desktop, pop-up notifications or the PowerPoint editor whenever something goes wrong, and it often needs a second computer to be safe.</p>
 <p><a href="https://srdjankotarlic.github.io/pptbridge-sk-obs/">PPTBridge SK</a> ($2 once) puts PDF and PowerPoint slides into OBS as their own source, so the stream only ever shows the slide. The operator gets the current and next slide, a timer and a cue list. It works with OBS Studio 30+ on Windows x64 and Apple Silicon Macs. Guide: <a href="https://srdjankotarlic.github.io/pptbridge-sk-obs/guides/powerpoint-obs-without-display-capture.html">PowerPoint in OBS without Display Capture</a>.</p>
 
+<div class="installer-options">
+<strong>PPTBridge SK installers</strong> · <a href="/guides/obs-pdf-sources/">See the two OBS feeds</a><br>
+<a href="https://github.com/sponsors/srdjankotarlic/sponsorships?tier_id=691583">GitHub Sponsors · $2 once</a> · Personal GitHub account required. The invitation may take time.<br>
+<a href="https://srdjankotarlic.itch.io/pptbridge-sk?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=pptbridge_sk&amp;utm_content=church"><strong>itch.io · Instant download after payment</strong></a> · <a href="https://kotagimna.gumroad.com/l/pptbridge-sk">Gumroad</a>
+</div>
 <h2>4. Lower thirds for names and scripture</h2>
 <p>A lower third with the speaker's name or the scripture reference makes the stream look finished. Two options:</p>
 <ul>

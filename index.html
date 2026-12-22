@@ -1,15 +1,117 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Live Event Director and AV Software Support | Srdjan Kotarlic</title>
-<meta name="description" content="Contact Srdjan Kotarlic for support with live production software or recover an earlier itch.io purchase for Windows or Mac.">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PPTBridge SK for OBS and ProTimer Stage Timer | Srdjan Kotarlic</title>
+<meta name="description" content="Put PowerPoint or PDF slides in OBS with PPTBridge SK. Run a speaker timer on a confidence monitor with ProTimer. Demos, installers and help for previous buyers.">
 <link rel="canonical" href="https://srdjankotarlic.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://srdjankotarlic.github.io/">
+<meta property="og:title" content="PPTBridge SK and ProTimer | Live event tools by Srdjan Kotarlic">
+<meta property="og:description" content="Keep speaker notes off the stream and give the presenter a clear countdown. Try the free rehearsals before your event.">
+<meta property="og:image" content="https://srdjankotarlic.github.io/share.jpg">
+<meta property="og:image:alt" content="PPTBridge SK audience and presenter views beside a ProTimer speaker countdown">
+<meta name="twitter:card" content="summary_large_image">
 <script>
-const pages={"#protimer-for-obs":"protimer-for-obs/","#demo":"pptbridge-sk-obs/assets/pptbridge-demo-short.mp4","#rehearse":"guides/obs-powerpoint-speaker-notes/","#pptbridge-sk":"pptbridge-sk-obs/","#protimer":"protimer/","#prompterdeck":"prompterdeck/","#stagedeck":"stagedeck/","#kyron-studio":"protimer/kyron-studio/","#stream-deck-plugin-pack":"stream-deck-mega-pack/"};
-if(Object.hasOwn(pages,location.hash))location.replace('/'+pages[location.hash]+location.search);
+// Old profile and forum links. Keep the incoming query before any new fragment.
+(() => {
+  const routes = {
+    '#pptbridge-sk': '/pptbridge-sk-obs/', '#protimer': '/protimer/',
+    '#demo': '/pptbridge-sk-obs/#demo', '#rehearse': '/guides/obs-powerpoint-speaker-notes/',
+    '#protimer-for-obs': '/protimer-for-obs/', '#prompterdeck': '/prompterdeck/',
+    '#stagedeck': '/stagedeck/', '#kyron-studio': '/protimer/kyron-studio/',
+    '#stream-deck-plugin-pack': '/stream-deck-mega-pack/'
+  };
+  function route() {
+    const path = routes[location.hash];
+    if (!path) return;
+    const target = new URL(path, location.origin);
+    target.search = location.search;
+    location.replace(target.href);
+  }
+  route();
+  window.addEventListener('hashchange', route);
+})();
 </script>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#f4f1ec;color:#20272a;font:17px/1.55 system-ui;display:grid;place-items:center;min-height:100svh}
-main{width:min(640px,88vw);padding:6vh 0}small{font:600 13px ui-monospace,monospace;letter-spacing:.13em;text-transform:uppercase;color:#855038}
-h1{font:400 clamp(42px,8.6vw,82px)/1.1 Georgia,serif;letter-spacing:-.052em;margin:18px 0 38px}
-a{display:flex;justify-content:space-between;color:inherit;border-top:1px solid #c2bfb8;text-decoration:none;padding:17px 0;gap:18px}a:hover,a:focus{color:#974927}a:last-child{border-bottom:1px solid #c2bfb8}span{color:#855038}</style></head>
-<body><main><small>Live event director &amp; software developer</small><h1>Srdjan Kotarlic</h1><a href="/protimer-for-obs/">ProTimer for OBS · Three stage timers <span>$3 ↗</span></a><a href="https://x.com/SKotarlic">Get in touch <span>↗</span></a><a href="https://itch.io/docs/buying/already-bought?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=docs&amp;utm_content=index_1">Recover a previous purchase <span>↗</span></a></main></body></html>
+<link rel="stylesheet" href="/home.css">
+<script defer src="/checkout.js"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"CollectionPage","url":"https://srdjankotarlic.github.io/","name":"Live event tools by Srdjan Kotarlic","author":{"@type":"Person","name":"Srdjan Kotarlic","jobTitle":"Live event director and software developer"},"mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"name":"PPTBridge SK","url":"https://srdjankotarlic.github.io/pptbridge-sk-obs/"},{"@type":"ListItem","position":2,"name":"ProTimer","url":"https://srdjankotarlic.github.io/protimer/"}]}}
+</script>
+</head>
+<body>
+<header>
+  <div><p class="role">Live event director &amp; software developer</p><h1>Srdjan Kotarlic</h1></div>
+  <nav aria-label="Main"><a href="/pptbridge-sk-obs/">PPTBridge SK</a><a href="/protimer/">ProTimer</a><a href="#guides">Guides</a><a href="#contact">Support</a></nav>
+</header>
+<main>
+<section id="tools" aria-label="Live event software">
+  <span id="winter"></span><span id="winter-sale-2026"></span><span id="winter-sale-heading"></span>
+  <div class="products">
+    <article id="pptbridge-sk">
+      <h2><a href="/pptbridge-sk-obs/">PPTBridge SK</a></h2>
+      <p class="task">Show PowerPoint or PDF slides in OBS. Keep the next slide and notes on the speaker’s monitor.</p>
+      <a id="demo" class="preview" href="/pptbridge-sk-obs/#demo" aria-label="Watch the PPTBridge SK demo">
+        <div class="screens" aria-hidden="true">
+          <div><small>Audience</small><b>Panel Q&amp;A</b><span>Main stage &nbsp; / &nbsp; 14:00</span></div>
+          <div><small>Presenter</small><b>Next · Break</b><span>Take one last question.</span></div>
+        </div>
+        <span class="play">▶ &nbsp;Watch the OBS demo</span>
+      </a>
+      <p class="details"><a href="/pptbridge-sk-obs/">Plugin details &amp; setup ↗</a> · OBS Studio 30+</p>
+      <div class="buy">
+        <a class="primary" href="https://github.com/sponsors/srdjankotarlic/sponsorships?tier_id=691583">GitHub Sponsors · $2 once</a>
+        <small>Official installers by GitHub invitation. Delivery may take time.</small>
+        <a class="instant" href="https://srdjankotarlic.itch.io/pptbridge-sk?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=pptbridge_sk&amp;utm_content=home">itch.io · Instant download after payment</a>
+        <a href="https://kotagimna.gumroad.com/l/pptbridge-sk">Also on Gumroad ↗</a>
+      </div>
+    </article>
+    <article id="protimer">
+      <h2><a href="/protimer/">ProTimer</a></h2>
+      <p class="task">Run up to three stage timers in one standalone app. Send a speaker countdown to a confidence monitor or OBS.</p>
+      <a class="preview" href="/protimer/#demo" aria-label="Watch the standalone ProTimer demo">
+        <img src="/protimer.png" alt="ProTimer output showing a pre-show countdown at 9 minutes 59 seconds" width="1554" height="874">
+        <span class="play">▶ &nbsp;Watch the stage timer demo</span>
+      </a>
+      <p class="details"><a href="/protimer/">Standalone app &amp; setup ↗</a> · No OBS required</p>
+      <div class="buy">
+        <a class="primary" href="https://github.com/sponsors/srdjankotarlic/sponsorships?tier_id=692198">GitHub Sponsors · $1 once</a>
+        <small>Official installers by GitHub invitation. Delivery may take time.</small>
+        <a class="instant" href="https://srdjankotarlic.itch.io/protimer?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=protimer&amp;utm_content=home">itch.io · Instant download after payment</a>
+        <a href="https://kotagimna.gumroad.com/l/protimer">Also on Gumroad ↗</a>
+      </div>
+    </article>
+  </div>
+  <p class="note">Both apps have official Windows 10/11 x64 and Apple silicon Mac downloads on itch.io. Live PPTX playback requires desktop PowerPoint. PDFs work without it.</p>
+</section>
+<section id="guides">
+  <h2>Rehearsal guides</h2>
+  <div class="links">
+    <a href="/pptbridge-sk-obs/guides/obs-powerpoint-plugin.html">Set up the OBS PowerPoint plugin</a>
+    <a href="/protimer/guides/conference-stage-timer-setup.html">Set up a conference stage timer</a>
+    <a id="rehearse" href="/guides/obs-powerpoint-speaker-notes/">Test speaker notes with a free two-slide deck</a>
+    <a href="/protimer/guides/confidence-monitor-software.html">Set up a confidence monitor</a>
+    <a href="/guides/obs-pdf-sources/">Keep the presenter timer off a PDF stream</a>
+    <a href="/obs-countdown/">Build a free OBS countdown timer</a>
+    <a href="/guides/powerpoint-black-screen-obs/">Troubleshoot a black PowerPoint capture</a>
+    <a href="/guides/panel-clocks/">Time a panel and individual answers</a>
+    <a href="/guides/hybrid-event-av-rehearsal-checklist/">Run a hybrid event rehearsal</a>
+    <a href="/guides/church-slides-countdown-livestream/">Plan slides and timers for a church service</a>
+  </div>
+</section>
+<section><h2>Other tools</h2>
+  <div class="links">
+    <a id="protimer-for-obs" href="/protimer-for-obs/">ProTimer for OBS · Separate dock plugin · $3 prerelease</a>
+    <a id="stagedeck" href="/stagedeck/">StageDeck · Presentation cues</a>
+    <a id="prompterdeck" href="/prompterdeck/">PrompterDeck · Teleprompter</a>
+    <a id="kyron-studio" href="/protimer/kyron-studio/">Kyron Studio · Tickers and lower thirds</a>
+    <a id="stream-deck-plugin-pack" href="/stream-deck-mega-pack/">Stream Deck plugins and icons</a>
+    <a href="/showslate/">ShowSlate · Live compositor</a>
+  </div>
+</section>
+</main>
+<footer id="contact"><h2>Contact &amp; purchase help</h2>
+  <nav aria-label="Support"><a href="https://x.com/SKotarlic">Get in touch ↗</a><a href="https://itch.io/docs/buying/already-bought?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=docs&amp;utm_content=index_1">Recover a previous purchase ↗</a></nav>
+</footer>
+</body></html>
