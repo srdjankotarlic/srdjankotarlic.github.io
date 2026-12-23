@@ -252,12 +252,16 @@
       "/sponsors/srdjankotarlic/sponsorships?tier_id=700558": "ProTimer for OBS"
     },
     "download_free": {
+      "/srdjankotarlic/prompterdeck/releases/download/trial-v1.4.1/PrompterDeck-Trial-Mac-universal.dmg": "PrompterDeck",
       "/srdjankotarlic/prompterdeck/releases/download/free-v1.4.0/PrompterDeck-Free-Mac-universal.dmg": "PrompterDeck",
+      "/srdjankotarlic/prompterdeck/releases/download/trial-v1.4.1/PrompterDeck-Trial-Windows-x64.exe": "PrompterDeck",
       "/srdjankotarlic/prompterdeck/releases/download/free-v1.4.0/PrompterDeck-Free-Windows-x64.exe": "PrompterDeck",
       "/srdjankotarlic/protimer/releases/download/v2.8.2/ProTimer-2.8.2-arm64.dmg": "ProTimer",
       "/srdjankotarlic/protimer/releases/download/v2.8.2/ProTimer-2.8.2-portable.exe": "ProTimer",
       "/srdjankotarlic/protimer/releases/download/v2.8.2/ProTimer-Setup-2.8.2.exe": "ProTimer",
+      "/srdjankotarlic/stagedeck/releases/download/v0.7.1/StageDeck-Trial-Mac-universal.dmg": "StageDeck",
       "/srdjankotarlic/stagedeck/releases/download/v0.7.0/StageDeck-Free-Mac-universal.dmg": "StageDeck",
+      "/srdjankotarlic/stagedeck/releases/download/v0.7.1/StageDeck-Trial-Windows-x64.exe": "StageDeck",
       "/srdjankotarlic/stagedeck/releases/download/v0.7.0/StageDeck-Free-Windows-x64.exe": "StageDeck",
       "/srdjankotarlic/stream-deck-mega-pack/releases/download/free-v1.0/peach-cut-lite-0.2.2.zip": "Stream Deck Mega Pack",
       "/srdjankotarlic/stream-deck-mega-pack/releases/download/free-v1.0/prism-resolume-lite-0.2.2.zip": "Stream Deck Mega Pack"
