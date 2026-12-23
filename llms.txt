@@ -14,6 +14,7 @@
 ## Stream Deck
 
 - [Stream Deck Mega Pack](https://srdjankotarlic.github.io/stream-deck-mega-pack/): Stream Deck plugins and icon packs for OBS Studio, vMix, Resolume Arena, DaVinci Resolve and Blackmagic ATEM, plus Mac control and an app launcher; 1,200+ keys. $6 once; free starter packs available.
+- [Materials](https://srdjankotarlic.github.io/stream-deck-materials/): five Stream Deck plugins for macOS 13 or newer with 729 functions: Forge (power, displays, network, live gauges), Papercut (window tiling and layouts), Stitch (Finder, file conversion, clipboard, text), Jelly (sound, microphone, screenshots, recording) and Flipdot (clocks, timers, developer tools). Includes 755 icons and 6 Stream Deck XL profiles. $10 once; the free plugin Papercut Free has 20 window keys. [All functions](https://srdjankotarlic.github.io/stream-deck-materials/functions.html)
 
 ## Guides
 
@@ -25,6 +26,11 @@
 - [Conference stage timer setup](https://srdjankotarlic.github.io/protimer/guides/conference-stage-timer-setup.html)
 - [PowerPoint in OBS without Display Capture](https://srdjankotarlic.github.io/pptbridge-sk-obs/guides/powerpoint-obs-without-display-capture.html)
 - [Switch between PowerPoint presentations without showing the desktop](https://srdjankotarlic.github.io/stagedeck/guides/switch-between-powerpoint-presentations.html)
+
+- [Tile windows on a Mac with a Stream Deck](https://srdjankotarlic.github.io/stream-deck-materials/tile-windows-stream-deck-mac.html)
+- [Show Mac CPU, battery and network speed on a Stream Deck](https://srdjankotarlic.github.io/stream-deck-materials/mac-cpu-battery-network-stream-deck.html)
+- [Convert images from Finder with a Stream Deck key](https://srdjankotarlic.github.io/stream-deck-materials/convert-images-finder-stream-deck-mac.html)
+- [Mute the Mac microphone from a Stream Deck](https://srdjankotarlic.github.io/stream-deck-materials/mute-mac-microphone-stream-deck.html)
 
 ## Where to get them
 
