@@ -1,48 +1,30 @@
-*{box-sizing:border-box}
-body{margin:0 auto;padding:0 22px 56px;max-width:1090px;background:#f4f1ec;color:#20272a;font:17px/1.5 system-ui,sans-serif}
-header,nav{display:flex;align-items:center;gap:14px 24px;flex-wrap:wrap}
-header{justify-content:space-between;padding:clamp(22px,4vw,48px) 0 24px}
-.role,small{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:#855038;margin:0}
-h1,h2{font:400 clamp(39px,6vw,62px)/1.12 Georgia,serif;letter-spacing:-.05em;margin:5px 0}
-h2{font-size:clamp(32px,4vw,42px)}
-nav,.links{font-size:16px;font-weight:560}
-a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
-a:hover{color:#923c17}
-a:focus-visible{outline:3px solid #b35018;outline-offset:4px}
+/* Srdjan Kotarlic: a black page, the marks of the programs and pictures of their real windows. */
+:root{color-scheme:dark;--sub:#a8a8ad;--line:#303033}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0 auto;padding:0 32px 72px;max-width:1384px;background:#0c0c0c;color:#f5f5f7;font:18px/1.55 "Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}h1,h2{font-weight:500;letter-spacing:-.015em;line-height:1.1}
+h1{font-size:clamp(40px,4.6vw,64px)}h2{font-size:clamp(28px,2.8vw,40px)}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}a:hover{text-decoration-thickness:2px}a:focus-visible{outline:3px solid #fff;outline-offset:4px}
+img{display:block;max-width:100%;height:auto}
+header{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:20px 32px;padding:64px 0 72px}
+.role{color:var(--sub);margin-bottom:8px}
+nav{display:flex;flex-wrap:wrap;gap:8px 26px}header nav a{text-decoration:none}header nav a:hover{text-decoration:underline}
 section,footer{scroll-margin-top:16px}
-.products,.links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-article{background:#fffcf7;padding:clamp(16px,2.1vw,25px);border:1px solid #d4cbc1;border-radius:16px;display:flex;flex-direction:column}
-article h2{margin:0}
-h2 a,.preview,.primary{text-decoration:none}
-.task{margin:10px 0 18px;flex:1}
-.preview{display:block;overflow:hidden;border-radius:9px;background:#0b1927;color:#fff}
-.preview:hover,.primary:hover{background:#174656;color:white}
-.preview img,.screens{display:block;width:100%;aspect-ratio:2.35;height:auto;object-fit:cover;object-position:center 25%}
-.screens{display:grid;grid-template-columns:1fr 1fr;gap:3%;align-items:center;padding:4%;background:#0b1927;container-type:inline-size}
-.screens div{padding:8%;background:#f9faf4;color:#102635;border-radius:5px}
-.screens div+div{background:#f5cd87}
-.screens small{font-size:2.5cqw;color:#474031}
-.screens b{display:block;font-size:5.5cqw;line-height:1.6;letter-spacing:-.04em}
-.screens span{font-size:3.1cqw;display:block}
-.play,.primary{display:block;padding:12px 15px;font-size:16px;font-weight:650}
-.play{background:#162b35;color:#dbf9ed}
-.preview:hover .play{background:#1e4653}
-.details,.note{font-size:15px;color:#484641}
-.buy{display:grid;justify-items:start;gap:10px;font-size:15px}
-.primary{border-radius:7px;background:#085746;color:#fff;text-align:center;width:100%}
-.buy small{font:400 14px/1.4 system-ui;text-transform:none;color:#504942;letter-spacing:0;min-height:1.4em}
-.instant{color:#075446;font-weight:680}
-.note{margin:16px 0}
-section+section,footer{padding-top:25px;margin-top:32px;border-top:1px solid #c2bfb8}
-.links,footer nav{margin-top:16px;gap:0 28px}
-.links a,footer a{padding:10px 0}
-@media(max-width:760px){
-  .products,.links{grid-template-columns:minmax(0,1fr)}
-  body{padding:0 14px 40px}
-  header{padding-bottom:16px}
-  .role{font-size:10px}
-  .buy small{min-height:0}
-  .task{font-size:16px}
-  header nav{font-size:clamp(13px,3.8vw,16px);gap:12px;width:100%;justify-content:space-between}
-  .primary{font-size:15px}
-}
+section+section,footer{border-top:1px solid var(--line);margin-top:72px;padding-top:56px}
+.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:72px}
+article{display:flex;flex-direction:column}
+.mark{width:148px;height:148px;margin:0 0 26px -6px}
+article h2{font-size:clamp(32px,3.2vw,46px)}article h2 a{text-decoration:none}
+.task{margin:14px 0 30px;color:var(--sub);flex:1;max-width:31em}
+.preview{display:block;text-decoration:none}.preview img{width:100%;aspect-ratio:2400/1140;object-fit:cover;object-position:top}
+.play{display:block;padding:14px 0 0;font-weight:500}.preview:hover .play{text-decoration:underline}
+.details,.note,.buy small{font-size:16px;color:var(--sub)}.details{margin:6px 0 24px}.details a{color:#f5f5f7}
+.buy{display:grid;justify-items:start;gap:12px}.buy a{font-size:16px}
+.buy .primary{display:block;width:100%;padding:13px 20px;background:#f5f5f7;color:#111;font-size:18px;font-weight:500;text-align:center;text-decoration:none}.buy .primary:hover{background:#fff}
+.instant{font-weight:500}.note{margin-top:44px;max-width:52em}
+.tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:56px 40px;margin-top:44px}
+.tools a{text-decoration:none}.tools a:hover{text-decoration:underline}.tools img{width:112px;height:112px;margin:0 0 18px -4px}
+.links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 72px;margin-top:24px}.links a{padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none}.links a:hover{border-color:#fff}
+footer nav{margin-top:20px}
+@media(max-width:980px){.tools{grid-template-columns:repeat(2,minmax(0,1fr))}.products{gap:48px}}
+@media(max-width:760px){body{padding:0 20px 48px;font-size:17px}header{padding:32px 0 44px}header nav{font-size:16px;gap:8px 18px}.products,.links{grid-template-columns:minmax(0,1fr)}.products{gap:64px}.mark{width:120px;height:120px}section+section,footer{margin-top:52px;padding-top:40px}.tools{gap:40px 24px}.tools img{width:88px;height:88px}.task{margin-bottom:24px}}
