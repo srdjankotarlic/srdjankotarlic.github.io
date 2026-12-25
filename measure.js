@@ -229,7 +229,11 @@
     "/stream-deck-mega-pack/obs/",
     "/stream-deck-mega-pack/productivity/",
     "/stream-deck-mega-pack/resolume/",
-    "/stream-deck-mega-pack/vmix/"
+    "/stream-deck-mega-pack/vmix/",
+    "/stream-deck-materials/",
+    "/stream-deck-mac-control/",
+    "/stream-deck-werewolf/",
+    "/stream-deck-live-icons/"
   ]);
   if (!pages.has(page)) return;
   const routes = {
@@ -246,7 +250,10 @@
     "buy_sponsors": {
       "/sponsors/srdjankotarlic/sponsorships?tier_id=691583": "PPTBridge SK",
       "/sponsors/srdjankotarlic/sponsorships?tier_id=696401": "Stream Deck Mega Pack",
-      "/sponsors/srdjankotarlic/sponsorships?tier_id=697312": "Kyron Studio",
+      "/sponsors/srdjankotarlic/sponsorships?tier_id=702905": "Kyron Studio",
+      "/sponsors/srdjankotarlic/sponsorships?tier_id=702906": "Stream Deck Mac Toolkit",
+      "/sponsors/srdjankotarlic/sponsorships?tier_id=702908": "Stream Deck Mac Control",
+      "/sponsors/srdjankotarlic/sponsorships?tier_id=702909": "Stream Deck Werewolf",
       "/sponsors/srdjankotarlic/sponsorships?tier_id=700554": "StageDeck",
       "/sponsors/srdjankotarlic/sponsorships?tier_id=700555": "PrompterDeck",
       "/sponsors/srdjankotarlic/sponsorships?tier_id=700558": "ProTimer for OBS"
@@ -339,7 +346,7 @@
   const allowed = {
     utm_source:'google bing reddit github github_pages youtube meta fb ig instagram facebook broadcastingworld obsproject chatgpt claude perplexity tiktok softpedia filehorse uptodown macupdate majorgeeks',
     utm_medium:'referral social paid_social organic cpc video forum community directory',
-    utm_campaign:'pptbridge pptbridge-sk protimer protimer-for-obs kyron-studio stream-deck-mega-pack stagedeck prompterdeck stagedeck_meta_5d_01 prompterdeck_meta_5d_01'
+    utm_campaign:'pptbridge pptbridge-sk protimer protimer-for-obs kyron-studio stream-deck-mega-pack mac-toolkit mac-control werewolf live-icons stagedeck prompterdeck stagedeck_meta_5d_01 prompterdeck_meta_5d_01'
   };
   const tags = [];
   const data = {};
