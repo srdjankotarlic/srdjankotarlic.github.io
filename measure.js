@@ -232,7 +232,9 @@
     "/stream-deck-mega-pack/vmix/",
     "/stream-deck-materials/",
     "/stream-deck-mac-control/",
+    "/stream-deck-mac-control/functions.html",
     "/stream-deck-werewolf/",
+    "/stream-deck-werewolf/functions.html",
     "/stream-deck-live-icons/",
     "/guides/stream-deck-plugins/",
     "/guides/obs-speaker-setup/",
@@ -372,11 +374,21 @@
     ['download_free', routes.download_free],
     ['watch_demo', { ...routes.watch_demo, ...routes.video_play }]
   ]);
+  // Track distinct Lite clicks without sending file URLs or arbitrary event data.
+  const liteFiles = new Map([
+    ['cipher-obs-lite-1.0.0.zip', 'Cipher OBS Lite'],
+    ['prism-resolume-lite-1.0.0.zip', 'Prism for Resolume Lite'],
+    ['peach-cut-lite-1.0.0.zip', 'Peach Cut for Resolve Lite'],
+    ['relay-vmix-lite-1.0.0.zip', 'Relay vMix Lite'],
+    ['orbit-desk-lite-1.0.0.zip', 'Orbit Desk Lite']
+  ]);
   const valid = (name, product) => events.has(name) && Object.values(events.get(name)).includes(product);
   // Only enumerated campaign labels, never arbitrary URLs or identifiers.
   const domains = ['bing.com','google.com','google.de','google.co.uk','google.ca','google.com.au',
     'reddit.com','github.com','youtube.com','facebook.com','duckduckgo.com','instagram.com',
     'broadcastingworld.com','broadcastingworld.net','obsproject.com','chatgpt.com','claude.ai',
+    'streamdeck-plugins.com','streamwid.com','vjunion.se','lunarisagency.fr','4rfv.co.uk',
+    'videotools.io','kein-abo.de','no-subscription.com','kitplus.com','streamersquare.com',
     'perplexity.ai','gemini.google.com','tiktok.com','t.co','x.com','itch.io','gumroad.com'];
   let referrer = '', channel = 'unknown';
   try {
@@ -387,7 +399,7 @@
   } catch { /* referrer not available */ }
   const query = new URL(location.href).searchParams;
   const allowed = {
-    utm_source:'google bing reddit github github_pages youtube meta fb ig instagram facebook broadcastingworld obsproject chatgpt chatgpt.com claude perplexity tiktok softpedia filehorse uptodown macupdate majorgeeks',
+    utm_source:'google bing reddit github github_pages youtube meta fb ig instagram facebook broadcastingworld obsproject chatgpt chatgpt.com claude perplexity tiktok softpedia filehorse uptodown macupdate majorgeeks streamdeck_plugins streamwid vjunion freetools 4rfv videotools kein_abo kitplus streamersquare',
     utm_medium:'referral social paid_social organic cpc video forum community directory',
     utm_campaign:'pptbridge pptbridge-sk protimer protimer-for-obs kyron-studio stream-deck-mega-pack mac-toolkit mac-control werewolf live-icons stagedeck prompterdeck stagedeck_meta_5d_01 prompterdeck_meta_5d_01'
   };
@@ -410,7 +422,10 @@
       if (!p.name) return safe;
       const product = p.data?.product;
       if (!valid(p.name, product)) return false;
-      return { ...safe, name:p.name, data:{ product, page, ...data } };
+      const props = { product, page, ...data };
+      if (p.name === 'download_free' && product === 'Stream Deck Mega Pack' &&
+          [...liteFiles.values()].includes(p.data?.edition)) props.edition = p.data.edition;
+      return { ...safe, name:p.name, data:props };
     }
   };
   const script = document.createElement('script');
@@ -423,14 +438,14 @@
     if (!window.umami?.track) return;
     window.umami.track();
     const demos = new Set();
-    function send(name, product) {
+    function send(name, product, edition) {
       if (!valid(name, product)) return;
       // A demo link and subsequent playback on the same page are one action.
       if (name === 'watch_demo') {
         if (demos.has(product)) return;
         demos.add(product);
       }
-      window.umami.track(name, { product, page });
+      window.umami.track(name, edition ? { product, page, edition } : { product, page });
     }
     function activate(e) {
       if (e.type === 'auxclick' ? e.button !== 1 : e.button !== 0) return;
@@ -442,7 +457,7 @@
       const path = u.pathname;
       if (u.origin === 'https://github.com') {
         if (path.startsWith('/sponsors/')) send('buy_sponsors', routes.buy_sponsors[path + u.search]);
-        else send('download_free', routes.download_free[path]);
+        else send('download_free', routes.download_free[path], liteFiles.get(path.split('/').pop()));
       } else if (u.origin === 'https://srdjankotarlic.itch.io') {
         if (path === '/stagedeck' && page !== '/stagedeck/handover/') return;
         if (path === '/protimer' || (path === '/kerf-live' && a.hasAttribute('data-free'))) {
