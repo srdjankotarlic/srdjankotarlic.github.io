@@ -233,7 +233,15 @@
     "/stream-deck-materials/",
     "/stream-deck-mac-control/",
     "/stream-deck-werewolf/",
-    "/stream-deck-live-icons/"
+    "/stream-deck-live-icons/",
+    "/guides/stream-deck-plugins/",
+    "/guides/obs-speaker-setup/",
+    "/stream-deck-icon-packs/",
+    "/stream-deck-materials/convert-images-finder-stream-deck-mac.html",
+    "/stream-deck-materials/functions.html",
+    "/stream-deck-materials/mac-cpu-battery-network-stream-deck.html",
+    "/stream-deck-materials/mute-mac-microphone-stream-deck.html",
+    "/stream-deck-materials/tile-windows-stream-deck-mac.html"
   ]);
   if (!pages.has(page)) return;
   const routes = {
@@ -242,10 +250,13 @@
       "/pptbridge-sk": "PPTBridge SK",
       "/prompterdeck/purchase": "PrompterDeck",
       "/protimer-for-obs": "ProTimer for OBS",
-      "/protimer": "ProTimer",
       "/stagedeck": "StageDeck",
       "/stagedeck/purchase": "StageDeck",
-      "/stream-deck-plugin-pack": "Stream Deck Mega Pack"
+      "/stream-deck-plugin-pack": "Stream Deck Mega Pack",
+      "/materials-stream-deck-mac": "Stream Deck Mac Toolkit",
+      "/kerf-stream-deck-mac": "Stream Deck Mac Control",
+      "/werewolf-stream-deck-mac": "Stream Deck Werewolf",
+      "/kerf-live": "Stream Deck Live Icons"
     },
     "buy_sponsors": {
       "/sponsors/srdjankotarlic/sponsorships?tier_id=691583": "PPTBridge SK",
@@ -271,7 +282,20 @@
       "/srdjankotarlic/stagedeck/releases/download/v0.7.1/StageDeck-Trial-Windows-x64.exe": "StageDeck",
       "/srdjankotarlic/stagedeck/releases/download/v0.7.0/StageDeck-Free-Windows-x64.exe": "StageDeck",
       "/srdjankotarlic/stream-deck-mega-pack/releases/download/free-v1.0/peach-cut-lite-0.2.2.zip": "Stream Deck Mega Pack",
-      "/srdjankotarlic/stream-deck-mega-pack/releases/download/free-v1.0/prism-resolume-lite-0.2.2.zip": "Stream Deck Mega Pack"
+      "/srdjankotarlic/stream-deck-mega-pack/releases/download/free-v1.0/prism-resolume-lite-0.2.2.zip": "Stream Deck Mega Pack",
+      "/srdjankotarlic/stream-deck-mega-pack/releases/download/free-v2.0/Broadcast_Desk_Free_v1.2.0.zip": "Stream Deck Mega Pack",
+      "/srdjankotarlic/stream-deck-mega-pack/releases/download/free-v2.0/cipher-obs-lite-1.0.0.zip": "Stream Deck Mega Pack",
+      "/srdjankotarlic/stream-deck-mega-pack/releases/download/free-v2.0/NorthPoleControl_Free_Starter_v1.0.0.zip": "Stream Deck Mega Pack",
+      "/srdjankotarlic/stream-deck-mega-pack/releases/download/free-v2.0/OnAirControl_ATEM_Free_Starter_v1.0.0.zip": "Stream Deck Mega Pack",
+      "/srdjankotarlic/stream-deck-mega-pack/releases/download/free-v2.0/OnAirControl_OBS_Free_Starter_v1.0.0.zip": "Stream Deck Mega Pack",
+      "/srdjankotarlic/stream-deck-mega-pack/releases/download/free-v2.0/OnAirControl_Resolume_Free_Starter_v1.0.0.zip": "Stream Deck Mega Pack",
+      "/srdjankotarlic/stream-deck-mega-pack/releases/download/free-v2.0/OnAirControl_vMix_Free_Starter_v1.0.0.zip": "Stream Deck Mega Pack",
+      "/srdjankotarlic/stream-deck-mega-pack/releases/download/free-v2.0/orbit-desk-lite-1.0.0.zip": "Stream Deck Mega Pack",
+      "/srdjankotarlic/stream-deck-mega-pack/releases/download/free-v2.0/peach-cut-lite-1.0.0.zip": "Stream Deck Mega Pack",
+      "/srdjankotarlic/stream-deck-mega-pack/releases/download/free-v2.0/Porcelain_Free_v1.1.0.zip": "Stream Deck Mega Pack",
+      "/srdjankotarlic/stream-deck-mega-pack/releases/download/free-v2.0/prism-resolume-lite-1.0.0.zip": "Stream Deck Mega Pack",
+      "/srdjankotarlic/stream-deck-mega-pack/releases/download/free-v2.0/relay-vmix-lite-1.0.0.zip": "Stream Deck Mega Pack",
+      "/srdjankotarlic/stream-deck-materials/releases/download/v1.0.0/Papercut-Free-1.0.0.streamDeckPlugin": "Stream Deck Mac Toolkit"
     },
     "video_play": {
       "/guides/obs-pdf-sources/demo.mp4": "PPTBridge SK",
@@ -321,11 +345,30 @@
       "/protimer/watch/": "ProTimer",
       "/stagedeck/#demo": "StageDeck",
       "/stagedeck/handover/#demo": "StageDeck"
+    },
+    "store_free": {
+      "/protimer": "ProTimer",
+      "/l/protimer": "ProTimer",
+      "/kerf-live": "Stream Deck Live Icons"
+    },
+    "buy_gumroad": {
+      "/l/pptbridge-sk": "PPTBridge SK",
+      "/l/protimer-for-obs": "ProTimer for OBS",
+      "/l/stagedeck": "StageDeck",
+      "/l/prompterdeck": "PrompterDeck",
+      "/l/kyron-studio": "Kyron Studio",
+      "/l/stream-deck-mega-pack": "Stream Deck Mega Pack",
+      "/l/kerf-live": "Stream Deck Live Icons",
+      "/l/kerf-stream-deck": "Stream Deck Mac Control",
+      "/l/materials-stream-deck": "Stream Deck Mac Toolkit",
+      "/l/werewolf-stream-deck": "Stream Deck Werewolf"
     }
   };
   const events = new Map([
     ['buy_sponsors', routes.buy_sponsors],
     ['buy_itch', routes.buy_itch],
+    ['buy_gumroad', routes.buy_gumroad],
+    ['store_free', routes.store_free],
     ['download_free', routes.download_free],
     ['watch_demo', { ...routes.watch_demo, ...routes.video_play }]
   ]);
@@ -344,7 +387,7 @@
   } catch { /* referrer not available */ }
   const query = new URL(location.href).searchParams;
   const allowed = {
-    utm_source:'google bing reddit github github_pages youtube meta fb ig instagram facebook broadcastingworld obsproject chatgpt claude perplexity tiktok softpedia filehorse uptodown macupdate majorgeeks',
+    utm_source:'google bing reddit github github_pages youtube meta fb ig instagram facebook broadcastingworld obsproject chatgpt chatgpt.com claude perplexity tiktok softpedia filehorse uptodown macupdate majorgeeks',
     utm_medium:'referral social paid_social organic cpc video forum community directory',
     utm_campaign:'pptbridge pptbridge-sk protimer protimer-for-obs kyron-studio stream-deck-mega-pack mac-toolkit mac-control werewolf live-icons stagedeck prompterdeck stagedeck_meta_5d_01 prompterdeck_meta_5d_01'
   };
@@ -359,6 +402,7 @@
   }
   const url = page + (tags.length ? '?' + tags.join('&') : '');
   data.channel = data.utm_source || channel;
+  if (data.channel === 'chatgpt') data.channel = 'chatgpt.com';
   window.umamiConfig = {
     beforeSend(type, p) {
       if (excluded() || type !== 'event' || p.website !== id) return false;
@@ -401,7 +445,16 @@
         else send('download_free', routes.download_free[path]);
       } else if (u.origin === 'https://srdjankotarlic.itch.io') {
         if (path === '/stagedeck' && page !== '/stagedeck/handover/') return;
+        if (path === '/protimer' || (path === '/kerf-live' && a.hasAttribute('data-free'))) {
+          send('store_free', routes.store_free[path]);
+          return;
+        }
+        // The same store page serves the icon demo, product info and checkout.
+        if (path === '/kerf-live' && !a.classList.contains('primary')) return;
         send('buy_itch', routes.buy_itch[path]);
+      } else if (u.origin === 'https://kotagimna.gumroad.com') {
+        if (path === '/l/protimer') send('store_free', routes.store_free[path]);
+        else send('buy_gumroad', routes.buy_gumroad[path]);
       } else if (u.origin === location.origin && !a.hasAttribute('download')) {
         send('watch_demo', routes.watch_demo[path + u.hash]);
       }

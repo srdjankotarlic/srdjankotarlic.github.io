@@ -84,3 +84,22 @@ assert.equal(label.textContent,'Panel Q&A');
 assert.equal(output.textContent,'00:30');
 assert.equal(other.textContent,undefined);
 console.log('OK: OBS browser source retains its on-air label');
+
+// Published reference pages must stay discoverable even without client-side JS.
+const guidePaths = ['guides/obs-speaker-setup','guides/stream-deck-plugins','stream-deck-icon-packs',
+  'games/screen-crew','games/muu-cable-rodeo','games/bonsai-bench','fineart-seo-studio'];
+const measurement = read('measure.js');
+for (const path of guidePaths) {
+  const page = read(path + '/index.html');
+  const address = origin + '/' + path + '/';
+  assert(home.includes('href="/' + path + '/"'));
+  assert(sitemap.includes('<loc>' + address + '</loc>'));
+  assert(page.includes('rel="canonical" href="' + address + '"'));
+  const entity = JSON.parse(page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  assert.equal(entity.url, address);
+  for (const [,url] of page.matchAll(/href="https:\/\/github.com(\/srdjankotarlic\/[^"]+\/releases\/download\/[^"]+)"/g)) {
+    assert(measurement.includes('"' + url + '"'), 'Unrecognized download ' + url);
+  }
+}
+assert(read('guides/obs-powerpoint-speaker-notes/obs-notes-check.pptx').length > 0);
+console.log('OK: rehearsal and product pages, canonical URLs and Stream Deck download routes');

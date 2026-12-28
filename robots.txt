@@ -8,3 +8,8 @@ Sitemap: https://srdjankotarlic.github.io/stagedeck/sitemap.xml
 Sitemap: https://srdjankotarlic.github.io/prompterdeck/sitemap.xml
 Sitemap: https://srdjankotarlic.github.io/showslate/sitemap.xml
 Sitemap: https://srdjankotarlic.github.io/stream-deck-mega-pack/sitemap.xml
+Sitemap: https://srdjankotarlic.github.io/stream-deck-mac-control/sitemap.xml
+Sitemap: https://srdjankotarlic.github.io/stream-deck-materials/sitemap.xml
+Sitemap: https://srdjankotarlic.github.io/stream-deck-live-icons/sitemap.xml
+Sitemap: https://srdjankotarlic.github.io/stream-deck-werewolf/sitemap.xml
+Sitemap: https://srdjankotarlic.github.io/vetromir-sivi/sitemap.xml

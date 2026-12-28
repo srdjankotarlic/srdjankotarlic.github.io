@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which Stream Deck plugin do I need for OBS, vMix, Resolume or Mac?</title>
+<meta name="description" content="Filter by task, try free Stream Deck plugins and test scenes, inputs, clips, Resolve shortcuts and Mac controls before buying a pack.">
+<meta name="author" content="Srdjan Kotarlic">
+<link rel="canonical" href="https://srdjankotarlic.github.io/guides/stream-deck-plugins/">
+<meta property="og:title" content="Which Stream Deck plugin do I need for OBS, vMix, Resolume or Mac?">
+<meta property="og:description" content="Filter by task, try free Stream Deck plugins and test scenes, inputs, clips, Resolve shortcuts and Mac controls before buying a pack.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://srdjankotarlic.github.io/guides/stream-deck-plugins/">
+<meta property="og:image" content="https://srdjankotarlic.github.io/stream-deck-mega-pack/images/stream-deck-mega-pack-1320.webp">
+<meta property="og:image:alt" content="Stream Deck XL with live production controls">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/field.css">
+<script defer src="/measure.js" data-site="85478251-37a9-4b6a-b9f1-23c482b2c2d3"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "url": "https://srdjankotarlic.github.io/guides/stream-deck-plugins/",
+  "image": "https://srdjankotarlic.github.io/stream-deck-mega-pack/images/stream-deck-mega-pack-1320.webp",
+  "author": {
+    "@type": "Person",
+    "name": "Srdjan Kotarlic",
+    "url": "https://srdjankotarlic.github.io/"
+  },
+  "description": "Filter by task, try free Stream Deck plugins and test scenes, inputs, clips, Resolve shortcuts and Mac controls before buying a pack.",
+  "headline": "Which Stream Deck plugin fits the job?",
+  "datePublished": "2026-12-28",
+  "mainEntityOfPage": "https://srdjankotarlic.github.io/guides/stream-deck-plugins/",
+  "about": [
+    {
+      "@type": "Thing",
+      "name": "Stream Deck Mega Pack",
+      "url": "https://srdjankotarlic.github.io/stream-deck-mega-pack/"
+    },
+    {
+      "@type": "Thing",
+      "name": "Stream Deck Mac Toolkit",
+      "url": "https://srdjankotarlic.github.io/stream-deck-materials/"
+    },
+    {
+      "@type": "Thing",
+      "name": "Stream Deck Mac Control",
+      "url": "https://srdjankotarlic.github.io/stream-deck-mac-control/"
+    },
+    {
+      "@type": "Thing",
+      "name": "Stream Deck Werewolf",
+      "url": "https://srdjankotarlic.github.io/stream-deck-werewolf/"
+    },
+    {
+      "@type": "Thing",
+      "name": "Stream Deck Live Icons",
+      "url": "https://srdjankotarlic.github.io/stream-deck-live-icons/"
+    }
+  ]
+}
+</script>
+</head>
+<body style="--accent:#86e6cb">
+<header><a href="/">Live production</a><span>Stream Deck / Field guide</span></header>
+<main>
+<div class="intro">
+<div><h1>Which Stream Deck plugin fits the job?</h1>
+<p class="lead">Start with one key you need at the desk. Pick the app, try the free version where available and check the result before the show.</p>
+<nav aria-label="On this page"><a href="#versions">What’s in the $6 pack?</a></nav></div>
+<img src="/stream-deck-mega-pack/images/stream-deck-mega-pack-1320.webp" alt="Stream Deck XL with live production controls" fetchpriority="high">
+</div>
+<div id="filters" role="group" aria-label="Filter by task" hidden>
+<button value="all">All tasks</button><button value="video">Live video</button><button value="edit">Editing</button>
+<button value="mac">Mac controls</button><button value="play">Game night</button><button value="art">Icons</button>
+<span id="matched" role="status"></span></div>
+<script defer src="/guides/filter-deck.js"></script>
+<section data-groups="video" id="obs" class="pair">
+<div>
+<h2>Preview an OBS scene before taking it live</h2>
+<p><strong>Cipher OBS</strong> uses <a href="https://obsproject.com/kb/remote-control-guide">OBS WebSocket 5</a>. In Studio Mode, assign Preview to one key and Take to another. On a spare scene, press Preview and check that Program stays on the previous shot. Then take the new scene. If a single hotkey already does the job, keep it.</p>
+<p>For a Stream Deck + audio dial, try the free <strong>Broadcast Desk</strong> first. Turn to adjust the level and press to mute. Aurora Live offers another visual style in the Mega Pack.</p>
+<p class="links"><a href="https://github.com/srdjankotarlic/stream-deck-mega-pack/releases/download/free-v2.0/cipher-obs-lite-1.0.0.zip">Cipher OBS Lite · ZIP</a> <a href="https://github.com/srdjankotarlic/stream-deck-mega-pack/releases/download/free-v2.0/Broadcast_Desk_Free_v1.2.0.zip">Broadcast Desk · ZIP</a> <a href="/stream-deck-mega-pack/obs/">OBS setup</a></p>
+</div><img src="/stream-deck-mega-pack/images/cipher-obs-1320.webp" alt="Cipher OBS keys for scene and audio control" loading="lazy">
+</section>
+<section data-groups="video" id="vmix" class="pair">
+<div>
+<h2>Keep a vMix camera key working after an input reorder</h2>
+<p>Use <strong>Relay vMix</strong> to select an input by its exact, unique name via the vMix Web API. Name it Guest Cam, move it from slot 2 to slot 4 and check Preview before touching Program. A numbered key will still point to slot 2.</p>
+<p>The Stream Deck can be on a Mac or PC. vMix runs on Windows. Relay was checked against the function list and a simulated API. A live vMix system test is still pending.</p>
+<p class="links"><a href="https://github.com/srdjankotarlic/stream-deck-mega-pack/releases/download/free-v2.0/relay-vmix-lite-1.0.0.zip">Relay vMix Lite · ZIP</a> <a href="/stream-deck-mega-pack/vmix/#preview-check">Try the input reorder</a></p>
+</div><img src="/stream-deck-mega-pack/images/relay-vmix-1320.webp" alt="Relay vMix preview and program controls" loading="lazy">
+</section>
+<section data-groups="video" id="resolume" class="pair">
+<div>
+<h2>Trigger a Resolume clip without building a MIDI map</h2>
+<p><strong>Prism Resolume</strong> uses the <a href="https://resolume.com/support/en/restapi">Resolume REST API</a> in Arena and Avenue. Pick a test composition with two clips on different layers. Trigger one clip, then clear only its layer. The other layer should stay visible. Use the simulator first if your output is already connected to a wall.</p><p>The developer tested Arena 7.28. Check the exact version on your show machine before relying on it.</p>
+<p class="links"><a href="https://github.com/srdjankotarlic/stream-deck-mega-pack/releases/download/free-v2.0/prism-resolume-lite-1.0.0.zip">Prism Resolume Lite · ZIP</a> <a href="/stream-deck-mega-pack/resolume/">Four-key simulator</a></p>
+</div><img src="/stream-deck-mega-pack/images/prism-resolume-1320.webp" alt="Prism Resolume clip and layer keys" loading="lazy">
+</section>
+<section data-groups="edit" id="resolve" class="pair">
+<div>
+<h2>Check a DaVinci Resolve shortcut one frame at a time</h2>
+<p><strong>Peach Cut</strong> sends keyboard shortcuts. Open a scratch timeline, focus the viewer and step forward one frame. Watch the timecode and compare the result with your physical keyboard. Check the keyboard preset if the playhead stays put. Test again after switching pages.</p>
+<p>Key presses were tested on Windows and Mac. Individual commands depend on Resolve focus and keyboard mappings.</p>
+<p class="links"><a href="https://github.com/srdjankotarlic/stream-deck-mega-pack/releases/download/free-v2.0/peach-cut-lite-1.0.0.zip">Peach Cut Lite · ZIP</a> <a href="/stream-deck-mega-pack/davinci-resolve/frame-check/">One-frame test</a></p>
+</div><img src="/stream-deck-mega-pack/images/peach-cut-1320.webp" alt="Peach Cut editing keys for Resolve" loading="lazy">
+</section>
+<section data-groups="mac edit" id="launcher" class="pair">
+<div>
+<h2>Launch apps, folders and URLs on Windows or Mac</h2>
+<p>For a show folder, a rundown URL and a production app, put three <strong>Orbit Desk</strong> keys in a row. Point them at this week’s files and test again after you move the project. Mac users who need music, desktops or system gauges can also try Porcelain. Meridian is the companion style in the Mega Pack.</p>
+<p class="links"><a href="https://github.com/srdjankotarlic/stream-deck-mega-pack/releases/download/free-v2.0/orbit-desk-lite-1.0.0.zip">Orbit Desk Lite · ZIP</a> <a href="https://github.com/srdjankotarlic/stream-deck-mega-pack/releases/download/free-v2.0/Porcelain_Free_v1.1.0.zip">Porcelain for Mac · ZIP</a> <a href="/stream-deck-mega-pack/productivity/">Compare desktop keys</a></p>
+</div><img src="/stream-deck-mega-pack/images/orbit-desk-1320.webp" alt="Orbit Desk app launcher and shortcut keys" loading="lazy">
+</section>
+<section data-groups="mac" id="mac">
+<div>
+<h2>Tile windows, convert files and mute the Mac mic</h2>
+<p>Choose the <strong>Mac Toolkit (Materials)</strong> for individual actions. In the 729-function list, open <a href="/stream-deck-materials/functions.html#papercut">Papercut for window layouts</a>, <a href="/stream-deck-materials/functions.html#stitch">Stitch for Finder conversions</a> or <a href="/stream-deck-materials/functions.html#jelly">Jelly for microphone controls</a>. Forge covers system gauges and Flipdot covers timers and developer tools.</p>
+<p>Choose <strong>Mac Control (Kerf)</strong> if one key should change several Mac settings together. Try a reversible scene before a call. It has 127 functions and five ready pages. Both products require macOS 13 or newer and are sold separately from each other and the Mega Pack.</p>
+<p class="links"><a href="/stream-deck-materials/">Mac Toolkit · $8</a> <a href="/stream-deck-mac-control/">Mac Control · $7</a> <a href="https://github.com/srdjankotarlic/stream-deck-materials/releases/download/v1.0.0/Papercut-Free-1.0.0.streamDeckPlugin">Papercut Free · 20 window keys</a></p>
+</div>
+</section>
+<section data-groups="play mac" id="rpg">
+<div>
+<h2>Run a tabletop session from a Mac</h2>
+<p><strong>Werewolf</strong> is a macOS 13+ Stream Deck plugin with 111 functions. Put a wolf howl, a five-minute candle timer and a D20 on adjacent keys. Check where the sound plays before the players join. The moon display follows the real lunar phase.</p>
+<p class="links"><a href="/stream-deck-werewolf/">Werewolf · $5</a> <a href="/stream-deck-werewolf/functions.html">Browse the sounds and dice</a></p>
+</div>
+</section>
+<section data-groups="art video" id="icons">
+<div>
+<h2>Change the look of keys you already use</h2>
+<p>Choose <strong>Live Icons</strong> for paired on/off art for OBS, Twitch, YouTube and VTubers. Choose the five packs inside the Mega Pack for OBS, vMix, Resolume, ATEM and seasonal artwork. An ATEM key still needs a working switcher action, for example in Bitfocus Companion.</p>
+<p class="links"><a href="/stream-deck-icon-packs/">Compare the icon packs</a> <a href="/stream-deck-live-icons/">Live Icons · $4.99</a></p>
+</div>
+</section>
+<section id="versions">
+<div>
+<h2>What does the $6 Mega Pack include?</h2>
+<p>Nine plugins and five icon packs. Each of the five Lite plugins above has 20 keys and can be downloaded free here. The individual $1 Lite listings on Gumroad are optional. A Lite purchase does not include the full pack. The full versions add actions and ready profiles. Broadcast Desk and Porcelain are free in full. For checksums and version details see the <a href="https://github.com/srdjankotarlic/stream-deck-mega-pack/releases/tag/free-v2.0">release files</a>.</p>
+<p>Install one plugin in a spare profile first. If the free version covers the show, you can stop there.</p>
+<p class="links"><a href="/stream-deck-mega-pack/">See all 14 files and purchase options</a></p>
+</div>
+</section>
+</main>
+<footer><a href="/">Srdjan Kotarlic</a> · Live event director and developer of the tools in this guide · 28 December 2026</footer>
+</body>
+</html>

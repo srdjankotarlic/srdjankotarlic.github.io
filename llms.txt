@@ -6,6 +6,7 @@
 
 - [StageDeck](https://srdjankotarlic.github.io/stagedeck/): open-source PowerPoint and PDF playback desk ([30-day Trial with one file at a time or Pro for 32 at $10 once on itch.io](https://srdjankotarlic.itch.io/stagedeck?utm_source=github_pages&utm_medium=referral&utm_campaign=stagedeck&utm_content=llms_1)) for live events. A 32-slot cue grid, nothing goes live until GO, fullscreen slides on the audience screen and PowerPoint Presenter View on a separate monitor, optional Elgato Stream Deck XL control. Both editions include a display mode that adds Stage View where speakers pick themselves, and up to 10 destinations including tablets on the same network. Windows 10/11 and macOS 13+.
 - [ProTimer](https://srdjankotarlic.github.io/protimer/): stage timer and speaker countdown app. Up to three timers routed to any display (confidence monitor, audience screen), OBS browser overlay, rundown, warning colours, speaker messages, phone remote, Stream Deck XL plugin and Bitfocus Companion control. Windows 10/11 x64 and Apple Silicon Mac. Free official installers. Not related to other products named "ProTimer".
+- [ProTimer for OBS](https://srdjankotarlic.github.io/protimer-for-obs/): separate $3 prerelease for OBS Studio 33.0.2 with native timer sources and a control dock. See the Windows stress test limits. For a free standalone timer or Browser Source, use ProTimer.
 - [PPTBridge SK](https://srdjankotarlic.github.io/pptbridge-sk-obs/): presents PDF and PowerPoint slides directly in OBS Studio as a clean source, with current/next slide, timer and cue list for the operator; no Display Capture needed. OBS Studio 30+, Windows x64 and Apple Silicon Mac. Live PPTX needs desktop PowerPoint. The itch.io downloads do not include an Intel Mac installer. $2 once.
 - [PrompterDeck](https://srdjankotarlic.github.io/prompterdeck/): teleprompter app ([30-day Trial with one script of up to 250 words or Pro at $10 once on itch.io](https://srdjankotarlic.itch.io/prompterdeck?utm_source=github_pages&utm_medium=referral&utm_campaign=prompterdeck&utm_content=llms_1)) for Windows 10/11 x64 and Macs (Apple silicon and Intel, macOS 13+). Pro follows the speaker's words with offline speech recognition (Whisper) in 26 languages, including Serbian, Croatian, English, German and Spanish, and follows them when they skip ahead. Reads PowerPoint speaker notes and follows the slide show. Second monitor or teleprompter glass (mirror modes), a see-through always-on-top strip under your webcam for Zoom, Teams and Meet, a window over Presenter View, or an OBS dock. Phone remote over Wi-Fi, presentation clickers, Stream Deck and Bitfocus Companion over HTTP.
 - [Kyron Studio](https://srdjankotarlic.github.io/protimer/kyron-studio/): offline news ticker and lower third maker. Exports transparent WebM or MOV (or MP4) from 720p to 4K for OBS, vMix and video editors. Windows and Mac. $5 once, or $4 on GitHub Sponsors.
@@ -13,13 +14,18 @@
 
 ## Stream Deck
 
-- [Stream Deck Mega Pack](https://srdjankotarlic.github.io/stream-deck-mega-pack/): Stream Deck plugins and icon packs for OBS Studio, vMix, Resolume Arena, DaVinci Resolve and Blackmagic ATEM, plus Mac control and an app launcher; 1,200+ keys. $6 once; free starter packs available.
+- [Choose a plugin by task](https://srdjankotarlic.github.io/guides/stream-deck-plugins/) covers Cipher OBS, Relay vMix, Prism Resolume, Peach Cut for DaVinci Resolve and Orbit Desk for Windows and Mac. All five have free Lite downloads. See Broadcast Desk and Aurora Live for OBS dials, Porcelain and Meridian for Mac.
+- [Compare Stream Deck icon packs](https://srdjankotarlic.github.io/stream-deck-icon-packs/) includes five free starters and a separate paired on/off set for streamers. ATEM artwork requires existing switcher actions.
+
+- [Stream Deck Mega Pack](https://srdjankotarlic.github.io/stream-deck-mega-pack/): nine plugins for OBS Studio, vMix, Resolume, DaVinci Resolve and desktop controls, plus five icon sets including ATEM artwork. $6 once. Mac Toolkit, Mac Control, Werewolf and Live Icons are separate products.
 - [Stream Deck Mac Toolkit (Materials)](https://srdjankotarlic.github.io/stream-deck-materials/): five Stream Deck plugins for macOS 13 or newer with 729 functions: Forge (power, displays, network, live gauges), Papercut (window tiling and layouts), Stitch (Finder, file conversion, clipboard, text), Jelly (sound, microphone, screenshots, recording) and Flipdot (clocks, timers, developer tools). Includes 755 icons and 6 Stream Deck XL profiles. $8 once; the free plugin Papercut Free has 20 window keys. [All functions](https://srdjankotarlic.github.io/stream-deck-materials/functions.html)
 - [Stream Deck Mac Control (Kerf)](https://srdjankotarlic.github.io/stream-deck-mac-control/): one Stream Deck plugin for macOS 13 or newer with 127 functions, five ready pages, scenes that set up the Mac in one press, and 126 icons. $7 once. [All functions](https://srdjankotarlic.github.io/stream-deck-mac-control/functions.html)
 - [Stream Deck Werewolf](https://srdjankotarlic.github.io/stream-deck-werewolf/): folk horror and game night keys for macOS 13 or newer: 111 functions with animal and weather recordings, dice, candle timers and the real moon phase. $5 once. [All functions](https://srdjankotarlic.github.io/stream-deck-werewolf/functions.html)
 - [Stream Deck Live Icons (Kerf Live)](https://srdjankotarlic.github.io/stream-deck-live-icons/): 176 icons in off and on states for OBS, Twitch, YouTube and VTubers, for Elgato Stream Deck, MiraBox and Touch Portal on Windows and macOS. $4.99 once; 20 icons free.
 
 ## Guides
+
+- [PowerPoint in OBS with a private stage timer](https://srdjankotarlic.github.io/guides/obs-speaker-setup/) includes a two-slide rehearsal file and a comparison of standalone ProTimer and the OBS dock.
 
 - [Check that PowerPoint notes stay off the OBS stream](https://srdjankotarlic.github.io/guides/obs-powerpoint-speaker-notes/) · [Bahasa Indonesia](https://srdjankotarlic.github.io/guides/obs-powerpoint-speaker-notes/id/)
 
@@ -34,6 +40,14 @@
 - [Show Mac CPU, battery and network speed on a Stream Deck](https://srdjankotarlic.github.io/stream-deck-materials/mac-cpu-battery-network-stream-deck.html)
 - [Convert images from Finder with a Stream Deck key](https://srdjankotarlic.github.io/stream-deck-materials/convert-images-finder-stream-deck-mac.html)
 - [Mute the Mac microphone from a Stream Deck](https://srdjankotarlic.github.io/stream-deck-materials/mute-mac-microphone-stream-deck.html)
+
+## Other independent projects
+
+- [FineArt SEO Studio](https://srdjankotarlic.github.io/fineart-seo-studio/), an unofficial Mac beta for auditing your own FineArtAmerica listings and exporting a CSV.
+- [Screen Crew](https://srdjankotarlic.github.io/games/screen-crew/), a Windows and Mac LED video wall building game.
+- [MUU. Cable Rodeo](https://srdjankotarlic.github.io/games/muu-cable-rodeo/), an XLR and DMX arcade game for Windows and Mac.
+- [Bonsai Bench](https://srdjankotarlic.github.io/games/bonsai-bench/), a 3D bonsai simulation for Mac.
+- [Vetromir](https://srdjankotarlic.github.io/vetromir-sivi/en/), a fantasy adventure for Apple silicon Macs.
 
 ## Where to get them
 

@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns:video="http://www.google.com/schemas/sitemap-video/1.1" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://srdjankotarlic.github.io/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://srdjankotarlic.github.io/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://srdjankotarlic.github.io/protimer-for-obs/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://srdjankotarlic.github.io/guides/news-ticker-obs-vmix/</loc><lastmod>2026-12-20</lastmod></url>
-  <url><loc>https://srdjankotarlic.github.io/guides/stream-deck-icons-live-production/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://srdjankotarlic.github.io/guides/stream-deck-icons-live-production/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://srdjankotarlic.github.io/stream-deck-mega-pack/</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://srdjankotarlic.github.io/stream-deck-materials/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://srdjankotarlic.github.io/stream-deck-materials/functions.html</loc><lastmod>2026-12-23</lastmod></url>
@@ -17,11 +17,10 @@
   <url><loc>https://srdjankotarlic.github.io/obs-countdown/</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://srdjankotarlic.github.io/guides/powerpoint-black-screen-obs/</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://srdjankotarlic.github.io/guides/hybrid-event-av-rehearsal-checklist/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://srdjankotarlic.github.io/guides/obs-powerpoint-speaker-notes/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://srdjankotarlic.github.io/guides/obs-powerpoint-speaker-notes/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://srdjankotarlic.github.io/guides/obs-powerpoint-speaker-notes/id/</loc><lastmod>2026-12-22</lastmod></url>
   <url>
-    <loc>https://srdjankotarlic.github.io/guides/obs-pdf-sources/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://srdjankotarlic.github.io/guides/obs-pdf-sources/</loc><lastmod>2026-12-28</lastmod>
     <video:video>
       <video:thumbnail_loc>https://srdjankotarlic.github.io/guides/obs-pdf-sources/demo.jpg</video:thumbnail_loc>
       <video:title>How to put a PDF in OBS without streaming your timer | PPTBridge SK</video:title>
@@ -31,8 +30,7 @@
     </video:video>
   </url>
   <url>
-    <loc>https://srdjankotarlic.github.io/guides/panel-clocks/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://srdjankotarlic.github.io/guides/panel-clocks/</loc><lastmod>2026-12-28</lastmod>
     <video:video>
       <video:thumbnail_loc>https://srdjankotarlic.github.io/guides/panel-clocks/demo.jpg</video:thumbnail_loc>
       <video:title>Which clock should a panelist watch? | ProTimer</video:title>
@@ -42,8 +40,7 @@
     </video:video>
   </url>
   <url>
-    <loc>https://srdjankotarlic.github.io/guides/selected-or-live/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://srdjankotarlic.github.io/guides/selected-or-live/</loc><lastmod>2026-12-28</lastmod>
     <video:video>
       <video:thumbnail_loc>https://srdjankotarlic.github.io/guides/selected-or-live/demo.jpg</video:thumbnail_loc>
       <video:title>What blue and red mean on a StageDeck cue | StageDeck</video:title>
@@ -53,8 +50,7 @@
     </video:video>
   </url>
   <url>
-    <loc>https://srdjankotarlic.github.io/guides/webcam-eyeline/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://srdjankotarlic.github.io/guides/webcam-eyeline/</loc><lastmod>2026-12-28</lastmod>
     <video:video>
       <video:thumbnail_loc>https://srdjankotarlic.github.io/guides/webcam-eyeline/demo.jpg</video:thumbnail_loc>
       <video:title>A ten-second eye contact test for demo videos | PrompterDeck</video:title>
@@ -64,8 +60,7 @@
     </video:video>
   </url>
   <url>
-    <loc>https://srdjankotarlic.github.io/guides/ticker-alpha/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://srdjankotarlic.github.io/guides/ticker-alpha/</loc><lastmod>2026-12-28</lastmod>
     <video:video>
       <video:thumbnail_loc>https://srdjankotarlic.github.io/guides/ticker-alpha/demo.jpg</video:thumbnail_loc>
       <video:title>Test your ticker export over a bright feed | Kyron Studio</video:title>
@@ -75,8 +70,7 @@
     </video:video>
   </url>
   <url>
-    <loc>https://srdjankotarlic.github.io/guides/resolume-layer-test/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://srdjankotarlic.github.io/guides/resolume-layer-test/</loc><lastmod>2026-12-28</lastmod>
     <video:video>
       <video:thumbnail_loc>https://srdjankotarlic.github.io/guides/resolume-layer-test/demo.jpg</video:thumbnail_loc>
       <video:title>Resolume clip vs column | Prism for Stream Deck</video:title>
@@ -91,4 +85,11 @@
 <url><loc>https://srdjankotarlic.github.io/stream-deck-werewolf/</loc></url>
 <url><loc>https://srdjankotarlic.github.io/stream-deck-werewolf/functions.html</loc></url>
 <url><loc>https://srdjankotarlic.github.io/stream-deck-live-icons/</loc></url>
+  <url><loc>https://srdjankotarlic.github.io/guides/stream-deck-plugins/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://srdjankotarlic.github.io/guides/obs-speaker-setup/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://srdjankotarlic.github.io/stream-deck-icon-packs/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://srdjankotarlic.github.io/games/screen-crew/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://srdjankotarlic.github.io/games/muu-cable-rodeo/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://srdjankotarlic.github.io/games/bonsai-bench/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://srdjankotarlic.github.io/fineart-seo-studio/</loc><lastmod>2026-12-28</lastmod></url>
 </urlset>

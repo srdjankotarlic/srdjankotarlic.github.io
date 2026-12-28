@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PowerPoint in OBS with private speaker notes and a stage timer</title>
+<meta name="description" content="Rehearse PowerPoint or PDF slides in OBS with PPTBridge SK, a free ProTimer speaker countdown and a separate confidence monitor. Includes a two-slide test file.">
+<meta name="author" content="Srdjan Kotarlic">
+<link rel="canonical" href="https://srdjankotarlic.github.io/guides/obs-speaker-setup/">
+<meta property="og:title" content="PowerPoint in OBS with private speaker notes and a stage timer">
+<meta property="og:description" content="Rehearse PowerPoint or PDF slides in OBS with PPTBridge SK, a free ProTimer speaker countdown and a separate confidence monitor. Includes a two-slide test file.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://srdjankotarlic.github.io/guides/obs-speaker-setup/">
+<meta property="og:image" content="https://srdjankotarlic.github.io/img/pptbridge-obs-1280.webp">
+<meta property="og:image:alt" content="PPTBridge SK slide and presenter views in OBS Studio">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/field.css">
+<script defer src="/checkout.js"></script>
+<script defer src="/measure.js" data-site="85478251-37a9-4b6a-b9f1-23c482b2c2d3"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "url": "https://srdjankotarlic.github.io/guides/obs-speaker-setup/",
+  "image": "https://srdjankotarlic.github.io/img/pptbridge-obs-1280.webp",
+  "author": {
+    "@type": "Person",
+    "name": "Srdjan Kotarlic",
+    "url": "https://srdjankotarlic.github.io/"
+  },
+  "description": "Rehearse PowerPoint or PDF slides in OBS with PPTBridge SK, a free ProTimer speaker countdown and a separate confidence monitor. Includes a two-slide test file.",
+  "headline": "Keep speaker notes and the timer off your OBS stream",
+  "datePublished": "2026-12-28",
+  "mainEntityOfPage": "https://srdjankotarlic.github.io/guides/obs-speaker-setup/",
+  "about": [
+    {
+      "@type": "Thing",
+      "name": "PPTBridge SK",
+      "url": "https://srdjankotarlic.github.io/pptbridge-sk-obs/"
+    },
+    {
+      "@type": "Thing",
+      "name": "ProTimer",
+      "url": "https://srdjankotarlic.github.io/protimer/"
+    },
+    {
+      "@type": "Thing",
+      "name": "ProTimer for OBS",
+      "url": "https://srdjankotarlic.github.io/protimer-for-obs/"
+    }
+  ]
+}
+</script>
+</head>
+<body style="--accent:#86dfef">
+<header><a href="/">Live production</a><span>OBS / Rehearsal</span></header>
+<main>
+<div class="intro">
+<div><h1>Keep speaker notes and the timer off your OBS stream</h1>
+<p class="lead">Give the audience the slide and the speaker a private screen. Try a two-slide rehearsal to catch a wrong source, a leaked note or a countdown on the wrong display.</p>
+<nav aria-label="On this page"><a href="#test">Free test deck</a><a href="#slides">PPTBridge SK</a><a href="#timer">ProTimer</a><a href="#dock">OBS dock</a><a href="#keys">Stream Deck</a></nav></div>
+<img src="/img/pptbridge-obs-1280.webp" alt="PPTBridge SK slide and presenter views in OBS Studio" fetchpriority="high">
+</div>
+<section id="test">
+<div>
+<h2>Can anyone on the stream read the speaker notes?</h2>
+<ol>
+<li>Open the two-slide test deck. The first slide says <strong>Panel Q&amp;A</strong>. Its private note says <strong>Ask Maya about costs.</strong> Confirm you can see the note on the presenter display.</li>
+<li>Record locally in OBS. Start on the slide, cut to camera, advance the presentation once, then cut back to slides. Stop recording.</li>
+<li>Watch the file, including the cut back. You should see <strong>Coffee break</strong> after the camera shot. If you see Maya’s name, the next slide or a private countdown, check which source is in Program before going live.</li>
+</ol><p>You can run this check with your current setup. It costs nothing and uses no client material.</p>
+<p class="links"><a href="/guides/obs-powerpoint-speaker-notes/obs-notes-check.pptx">Download the two-slide test · PPTX</a> <a href="/guides/obs-powerpoint-speaker-notes/">See a sample recording</a></p>
+</div>
+</section>
+<section id="slides">
+<div>
+<h2>How do I show PowerPoint or a PDF in OBS?</h2>
+<p><strong>PPTBridge SK</strong> is a native OBS PowerPoint plugin. Add <strong>PPTBridge SK Slide</strong> to the audience scene. For a PDF, create a separate presenter scene with <strong>PPTBridge SK Presenter</strong> and select the same file. Use an <a href="https://obsproject.com/kb/power-of-projectors">OBS scene projector</a> to send the presenter scene to a separate display. Keep that scene out of Program.</p>
+<p>Live PowerPoint playback needs desktop PowerPoint. For static slides, export a PDF and check each page before the show. A PDF works without Office. The <a href="/guides/obs-pdf-sources/">PDF walkthrough</a> shows what the audience should see.</p>
+<p>Use OBS Studio 30+ and check the <a href="/pptbridge-sk-obs/">installer requirements</a>. The itch.io package covers Windows x64 and Apple silicon Macs. It has no Intel Mac installer. Payment covers the official installers. The <a href="https://github.com/srdjankotarlic/pptbridge-sk-obs">source is public</a>. The native plugin uses GPL-2.0-or-later and the repository also contains MIT code.</p>
+<p>GitHub sends a download invitation that can take time to arrive. itch.io gives access immediately after payment.</p>
+<p class="links"><a href="https://github.com/sponsors/srdjankotarlic/sponsorships?tier_id=691583">PPTBridge · GitHub Sponsors · $2</a> <a class="instant" href="https://srdjankotarlic.itch.io/pptbridge-sk?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=pptbridge-sk&amp;utm_content=speaker_setup">itch.io · Instant download</a> <a href="https://kotagimna.gumroad.com/l/pptbridge-sk">Gumroad</a></p>
+</div>
+</section>
+<section id="timer" class="pair">
+<div>
+<h2>How do I keep a speaker timer off the stream?</h2>
+<p><strong>ProTimer</strong> is a free standalone stage timer for Windows 10/11 x64 and Apple silicon Macs. Route a countdown to the speaker’s confidence monitor. Leave the browser overlay out of the audience scene. OBS is optional.</p>
+<p>For a panel, start a 20-minute session clock and a separate two-minute answer clock. Restart only the answer timer. If the chair’s 20-minute clock also resets, correct the timer assignments. ProTimer can run up to three timers.</p>
+<p>If the audience should see a clock during the break, add the view-only page as an <a href="https://obsproject.com/kb/Browser-Source">OBS Browser Source</a> in the break scene. Use a transparent background and record the return to slides.</p>
+<p class="links"><a href="/protimer/">Free ProTimer downloads</a> <a href="/guides/panel-clocks/">Watch the panel test</a> <a href="/protimer/guides/confidence-monitor-software.html">Route a confidence monitor</a></p>
+</div><img src="/img/protimer-control-1280.webp" alt="Standalone ProTimer control window" loading="lazy">
+</section>
+<section id="dock">
+<div>
+<h2>Do I need the separate ProTimer for OBS plugin?</h2>
+<p>Only consider <strong>ProTimer for OBS</strong> if you want a native dock and timer sources inside OBS. The $3 prerelease targets OBS Studio 33.0.2. Select T1, T2 or T3 for each source. Blackout affects every ProTimer source.</p>
+<p>It is a separate product. It is still a prerelease and has not been qualified for live production. Read the Windows stress test notes before deciding. The free standalone app already includes a browser overlay.</p>
+<p class="links"><a href="/protimer-for-obs/">Try the dock preview</a> <a href="/protimer/guides/obs-countdown-timer-phone-remote.html">Use the free browser overlay</a></p>
+</div>
+</section>
+<section id="keys">
+<div>
+<h2>Can one Stream Deck operate both jobs?</h2>
+<p>Give advancing slides and restarting a speaker timer distinct positions. Rehearse a rapid pair of presses with a spare deck. Check that one press advances one slide and a timer restart leaves the slide in place. For a Companion setup, follow the two separate guides.</p>
+<p class="links"><a href="/pptbridge-sk-obs/guides/companion-stream-deck-powerpoint-obs.html">Slide controls</a> <a href="/protimer/guides/bitfocus-companion-stage-timer.html">Timer controls</a> <a href="/guides/stream-deck-plugins/#obs">OBS scene controls</a></p>
+</div>
+</section>
+<section id="desk">
+<div>
+<h2>What if the presenter needs something else?</h2>
+<ul>
+<li><strong>Several presenters on one laptop.</strong> <a href="/stagedeck/">StageDeck</a> cues PowerPoint and PDF files before a live changeover. The 30-day trial handles one file at a time. Pro handles up to 32 for $10 on itch.io. <a href="/guides/selected-or-live/">Check what is actually live.</a></li>
+<li><strong>A speaker reading to camera.</strong> <a href="/prompterdeck/">PrompterDeck</a> scrolls one script of up to 250 words on one display in the 30-day trial. Pro adds voice following, mirrored output and PowerPoint notes for $10 on itch.io. <a href="/guides/webcam-eyeline/">Run the eye-line test.</a></li>
+<li><strong>A public name strap or news ticker.</strong> <a href="/protimer/kyron-studio/">Kyron Studio</a> exports a transparent MOV or WebM for OBS or vMix. <a href="/guides/ticker-alpha/">Check transparency over a bright background.</a></li>
+</ul>
+
+</div>
+</section>
+</main>
+<footer><a href="/">Srdjan Kotarlic</a> · Live event director and developer of the tools in this guide · 28 December 2026</footer>
+</body>
+</html>
