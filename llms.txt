@@ -47,7 +47,7 @@
 - [FineArt SEO Studio](https://srdjankotarlic.github.io/fineart-seo-studio/), an unofficial Mac beta for auditing your own FineArtAmerica listings and exporting a CSV.
 - [Screen Crew](https://srdjankotarlic.github.io/games/screen-crew/), a Windows and Mac LED video wall building game.
 - [MUU. Cable Rodeo](https://srdjankotarlic.github.io/games/muu-cable-rodeo/), an XLR and DMX arcade game for Windows and Mac.
-- [Bonsai Bench](https://srdjankotarlic.github.io/games/bonsai-bench/), a 3D bonsai simulation for Mac.
+- [Bonsai Bench](https://srdjankotarlic.github.io/games/bonsai-bench/), a 3D bonsai simulation for Mac. [Video tutorial, 3:58](https://www.youtube.com/watch?v=1lCHiU95ejs).
 - [Vetromir](https://srdjankotarlic.github.io/vetromir-sivi/en/), a fantasy adventure for Apple silicon Macs.
 
 ## Where to get them
