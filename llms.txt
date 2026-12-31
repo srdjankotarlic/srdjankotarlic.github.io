@@ -44,6 +44,7 @@
 
 ## Other independent projects
 
+- [DayWallpaper](https://srdjankotarlic.github.io/daywallpaper/), a Mac app that turns one photo into a dynamic wallpaper that follows the sun, from sunrise to a night with stars. $5 once on Gumroad and itch.io. macOS 14 or later.
 - [FineArt SEO Studio](https://srdjankotarlic.github.io/fineart-seo-studio/), an unofficial Mac beta for auditing your own FineArtAmerica listings and exporting a CSV.
 - [Screen Crew](https://srdjankotarlic.github.io/games/screen-crew/), a Windows and Mac LED video wall building game.
 - [MUU. Cable Rodeo](https://srdjankotarlic.github.io/games/muu-cable-rodeo/), an XLR and DMX arcade game for Windows and Mac.

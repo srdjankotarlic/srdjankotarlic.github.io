@@ -13,3 +13,4 @@ Sitemap: https://srdjankotarlic.github.io/stream-deck-materials/sitemap.xml
 Sitemap: https://srdjankotarlic.github.io/stream-deck-live-icons/sitemap.xml
 Sitemap: https://srdjankotarlic.github.io/stream-deck-werewolf/sitemap.xml
 Sitemap: https://srdjankotarlic.github.io/vetromir-sivi/sitemap.xml
+Sitemap: https://srdjankotarlic.github.io/daywallpaper/sitemap.xml
